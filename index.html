@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/react.production.min.js"></script>
+<script src="assets/js/react-dom.production.min.js"></script>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ŠAPA - grooming salon i boutique za ljubitelje pasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,p{margin:0}
+a{color:#4E321B;text-decoration:none}
+a:hover{color:#2F241B}
+button{font-family:inherit}
+/* pokreti */
+a,button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+[data-booking-link]:hover,[data-instagram-link][style*="padding"]:hover{transform:translateY(-2px)}
+main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+main article:hover img,main a:hover img,main [data-zoom]:hover img{transform:scale(1.04)}
+@keyframes sapaRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sapaFade{from{opacity:0}to{opacity:1}}
+main > section:first-child h1{animation:sapaRise .9s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child h1 ~ p,main > section:first-child h1 + div,main > section:first-child div:has(> h1) + div{animation:sapaRise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child img{animation:sapaFade 1.2s .25s ease both}
+[data-faq]{animation:sapaRise .45s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  main > section:not(:first-child) h2,main > section:not(:first-child) h2 + p,main article,main ol > li,main [data-reveal]{animation:sapaRise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
+}
+/* dodatni pokreti */
+@keyframes sapaLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+header nav a{position:relative}
+header nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#9CAF88;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+header nav a:not([aria-current]):hover::after{transform:scaleX(1)}
+main article[style*="border"]{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+main article[style*="border"]:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(78,50,27,.45)}
+main a[href^="#"] span[aria-hidden="true"],main a span[aria-hidden="true"]{display:inline-block;transition:transform .3s ease}
+main a:hover span[aria-hidden="true"]{transform:translateX(4px)}
+main a[href^="#"]:hover span[aria-hidden="true"]{transform:translateY(3px)}
+button[aria-expanded] > span:last-child{transition:transform .3s ease,background-color .3s ease,color .3s ease}
+button[aria-expanded="true"] > span:last-child{transform:rotate(180deg);background:#4E321B;color:#FFF8F2}
+@supports (animation-timeline: view()){
+  main div[style*="overflow:hidden"]:has(> img){animation:sapaClip linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  header > div{animation:sapaHead linear both;animation-timeline:scroll(root);animation-range:0 140px}
+}
+@keyframes sapaClip{from{clip-path:inset(8% 6% 8% 6% round 24px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes sapaHead{from{padding-top:16px;padding-bottom:16px}to{padding-top:10px;padding-bottom:10px}}
+main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:#FFF8F2;border-bottom:1px solid #E9DCC8">
+  <div style="max-width:1148px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="#pocetna" aria-label="ŠAPA početna" style="display:flex;align-items:center">
+      <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:46px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktopNav }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500">
+        <a href="#pocetna" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+        <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+        <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+        <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+        <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+      </nav>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </sc-if>
+    <sc-if value="{{ mobileNav }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Meni" style="width:48px;height:48px;border:1px solid #D8C3A5;border-radius:8px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="border-top:1px solid #E9DCC8;padding:8px 24px 20px;display:flex;flex-direction:column;font-size:18px;font-weight:500">
+      <a href="#pocetna" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Početna</a>
+      <a href="spa.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Spa</a>
+      <a href="boutique.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Boutique</a>
+      <a href="prodavnica.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Prodavnica</a>
+      <a href="kontakt.html" onClick="{{ closeMenu }}" style="padding:14px 0;color:#2F241B">Kontakt</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main>
+
+<section id="pocetna" data-screen-label="01 Hero" style="padding:clamp(56px,7vw,104px) 24px clamp(80px,11vw,136px);background:#F7EFDF;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ heroCols }};gap:clamp(40px,6vw,72px);align-items:center">
+    <div style="display:flex;flex-direction:column;align-items:flex-start">
+      <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(42px,5.4vw,68px);line-height:1.02;letter-spacing:-.028em;color:#2F241B;text-wrap:balance">ŠAPA je više od groominga. <span style="display:block;color:#4E321B;font-weight:700">To je mesto za sve ljubitelje pasa.</span></h1>
+      <p style="max-width:44ch;font-size:19px;line-height:1.6;color:#4A3B2D;margin-top:28px;text-wrap:pretty">Dok se vaš pas kupa i sređuje, vi ste naši gosti. Možete da ga sačekate uz kafu, prošetate kroz Boutique i upoznate ljude koji vole pse kao i vi.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:36px">
+        <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+        <a href="spa.html" style="border:1px solid #4E321B;color:#4E321B;padding:17px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#FFF8F2">POGLEDAJ USLUGE</a>
+      </div>
+      <p style="font-size:14px;color:#6B5A49;margin-top:14px">Termin birate sami, preko kratke forme za rezervaciju.</p>
+      <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin-top:clamp(40px,5vw,56px);border-top:1px solid #D8C3A5">
+        <div style="padding:18px 16px 0 0"><p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#4E321B;line-height:1.2;white-space:nowrap">od 1.500 RSD</p><p style="font-size:14px;color:#6B5A49;margin-top:4px">grooming tretmani</p></div>
+        <div style="padding:18px 16px 0;border-left:1px solid #D8C3A5"><p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#4E321B;line-height:1.2">Kafa</p><p style="font-size:14px;color:#6B5A49;margin-top:4px">dok čekate psa</p></div>
+        <div style="padding:18px 0 0 16px;border-left:1px solid #D8C3A5"><p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#4E321B;line-height:1.2;white-space:nowrap">Boutique</p><p style="font-size:14px;color:#6B5A49;margin-top:4px">na par koraka</p></div>
+      </div>
+    </div>
+    <div style="position:relative;aspect-ratio:4/5;width:100%;border-radius:200px 200px 28px 28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/pocetna-hero.jpg" alt="Beli kovrdžavi pas posle tretmana u ŠAPI" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+  </div>
+</section>
+
+<section id="koncept" data-screen-label="02 Dva dela" style="padding:clamp(80px,11vw,136px) 24px;border-top:1px solid #E9DCC8;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px">
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:16ch;text-wrap:balance">Nega i prodavnica na jednom mestu</h2>
+      <p style="max-width:40ch;color:#5A4A3B">ŠAPA ima dva dela. Pas ide na tretman, a vi za to vreme razgledate police.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:40px 28px;margin-top:56px">
+      <article style="display:flex;flex-direction:column;gap:18px">
+        <div style="aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/spa-kartica-grooming-sto.jpg" alt="Beli pas na grooming stolu u salonu" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+        <p style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88">01</p>
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.01em">ŠAPA Spa</h3>
+        <p style="color:#5A4A3B">Kupanje, šišanje, ručno trimovanje i higijenska nega. Za štence, male, srednje i velike pse.</p>
+        <a href="spa.html" style="font-weight:600;border-bottom:1px solid #4E321B;align-self:flex-start;padding-bottom:2px">Pogledaj tretmane →</a>
+      </article>
+      <article style="display:flex;flex-direction:column;gap:18px">
+        <div style="aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/boutique-hero.jpg" alt="Police ŠAPA Boutique-a i sto za kafu" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></div>
+        <p style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88">02</p>
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:30px;line-height:1.1;letter-spacing:-.01em">ŠAPA Boutique</h3>
+        <p style="color:#5A4A3B">Povoci, ogrlice, igračke, činije, mašne i proizvodi za negu. Cene su u Prodavnici, a poručujete porukom ili uživo u salonu.</p>
+        <a href="boutique.html" style="font-weight:600;border-bottom:1px solid #4E321B;align-self:flex-start;padding-bottom:2px">Šta ima u Boutique-u →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="iskustvo" data-screen-label="03 Iskustvo" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,80px);align-items:center">
+    <div style="aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/kutak-za-kafu.jpg" alt="Sto za kafu u salonu, psi odmaraju ispod" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Dok je pas na tretmanu, ne morate da odete</h2>
+      <p style="max-width:52ch;margin-top:20px;color:#5A4A3B">U većini salona ostavite psa i vratite se za dva sata. Kod nas možete da sednete i sačekate ga.</p>
+      <div style="margin-top:36px;display:flex;flex-direction:column">
+        <div style="display:flex;gap:18px;padding:22px 0;border-top:1px solid #D8C3A5">
+          <svg width="28" height="28" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"></path><path d="M16 11h2a2 2 0 0 1 0 4h-2"></path><path d="M8 3v3M12 3v3"></path></svg>
+          <div><h3 style="font-size:18px;font-weight:600">Kafa dok čekate</h3><p style="color:#5A4A3B;margin-top:4px">Sednite, popijte kafu i odmorite dok se pas kupa.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;padding:22px 0;border-top:1px solid #D8C3A5">
+          <svg width="28" height="28" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+          <div><h3 style="font-size:18px;font-weight:600">Boutique na par koraka</h3><p style="color:#5A4A3B;margin-top:4px">Probajte ogrlicu, opipajte igračku, odmerite povodac. Sve uzimate u ruke pre nego što kupite.</p></div>
+        </div>
+        <div style="display:flex;gap:18px;padding:22px 0;border-top:1px solid #D8C3A5;border-bottom:1px solid #D8C3A5">
+          <svg width="28" height="28" viewBox="0 0 24 24" style="flex:none;fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><circle cx="8" cy="9" r="3"></circle><circle cx="16" cy="9" r="3"></circle><path d="M3 19c0-3 2.2-5 5-5s5 2 5 5"></path><path d="M11 19c0-3 2.2-5 5-5s5 2 5 5"></path></svg>
+          <div><h3 style="font-size:18px;font-weight:600">Drugi vlasnici</h3><p style="color:#5A4A3B;margin-top:4px">Ovde se ljudi upoznaju preko pasa. Pitate čija je ona zlatna kuca i razgovor krene sam.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="usluge" data-screen-label="04 Spa ukratko" style="padding:clamp(80px,11vw,136px) 24px;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px">
+      <div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Četiri tretmana</h2>
+      </div>
+      <p style="max-width:44ch;color:#5A4A3B">Cena zavisi od veličine psa, rase, tipa i stanja dlake. Konačnu cenu potvrđujemo pre početka tretmana.</p>
+    </div>
+    <div style="margin-top:48px;border-top:1px solid #D8C3A5">
+      <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="4">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 40px;padding:32px 0;border-bottom:1px solid #D8C3A5">
+          <div style="flex:1 1 420px;display:flex;gap:24px">
+            <span style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88;padding-top:10px;flex:none">{{ t.num }}</span>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.15">{{ t.name }}</h3>
+              <p style="max-width:56ch;margin-top:8px;color:#5A4A3B">{{ t.desc }}</p>
+            </div>
+          </div>
+          <div style="flex:0 0 auto;display:flex;flex-direction:column;gap:2px;padding-left:44px">
+            <p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px;color:#4E321B;white-space:nowrap">od {{ t.from }} RSD</p>
+            <p style="font-size:14px;color:#6B5A49">{{ t.range }}</p>
+            <a href="#rezervacija" data-sapa-usluga="{{ t.usluga }}" style="align-self:flex-start;margin-top:10px;font-weight:600;font-size:15px;border-bottom:1px solid #4E321B;padding-bottom:2px">Zakaži →</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;margin-top:36px">
+      <p style="color:#5A4A3B">Dodatne usluge od 400 RSD. <a href="#rezervacija" data-sapa-usluga="dodatne" style="margin-left:6px;font-weight:600;border-bottom:1px solid #4E321B;padding-bottom:2px;white-space:nowrap">Zakaži →</a></p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <a href="spa.html" style="border:1px solid #4E321B;color:#4E321B;padding:15px 24px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF">POGLEDAJ USLUGE</a>
+        <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:16px 26px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vodic" data-screen-label="05 Vodič" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;text-wrap:balance">Koji tretman odgovara mom psu?</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;margin-top:48px;align-items:start">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <p style="font-size:15px;color:#5A4A3B;margin-bottom:6px">Šta vašem psu treba?</p>
+        <sc-for list="{{ needs }}" as="n" hint-placeholder-count="4">
+          <button onClick="{{ n.onClick }}" style="text-align:left;cursor:pointer;padding:18px 22px;border-radius:8px;border:1px solid {{ n.border }};background:{{ n.bg }};color:{{ n.fg }};font-size:17px;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px">
+            <span>{{ n.need }}</span><span style="flex:none">→</span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="background:#FFF8F2;border:1px solid #D8C3A5;border-radius:22px;padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:14px">
+        <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(30px,3.4vw,40px);line-height:1.05">{{ rec.name }}</h3>
+        <p style="color:#5A4A3B;max-width:46ch">{{ rec.desc }}</p>
+        <p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:22px;color:#4E321B;margin-top:6px">od {{ rec.from }} RSD <span style="font-family:'Figtree',sans-serif;font-weight:400;font-size:14px;color:#6B5A49">· {{ rec.range }}</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px">
+          <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:15px 24px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+        </div>
+      </div>
+    </div>
+    <p style="margin-top:32px;color:#5A4A3B;max-width:60ch">Niste sigurni? U formi za rezervaciju napišite rasu psa i kako mu dlaka izgleda, pa ćemo predložiti tretman.</p>
+  </div>
+</section>
+
+<section id="galerija" data-screen-label="06 Galerija" style="padding:clamp(80px,11vw,136px) 24px;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px">
+      <div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Pre, posle i sve između</h2>
+        <p style="max-width:52ch;color:#5A4A3B;margin-top:16px">Psi koji su prošli kroz naš salon, pre tretmana i posle njega. I malo salona oko njih.</p>
+      </div>
+      <a href="{{ igHref }}" target="{{ igTarget }}" data-instagram-link="true" style="font-weight:600;border-bottom:1px solid #4E321B;padding-bottom:2px">Više fotografija na Instagramu →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));grid-auto-rows:240px;grid-auto-flow:dense;gap:20px;margin-top:56px">
+      <div style="grid-row:span 2;border-radius:20px;overflow:hidden;background:#EFE5D5;position:relative"><img src="assets/foto/galerija-pre.jpg" alt="Maltezer pre tretmana" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"><span style="position:absolute;left:14px;bottom:14px;background:#FFF8F2;color:#4E321B;font-weight:600;font-size:13px;letter-spacing:.08em;padding:6px 10px;border-radius:6px">PRE</span></div>
+      <div style="grid-row:span 2;border-radius:20px;overflow:hidden;background:#EFE5D5;position:relative"><img src="assets/foto/galerija-posle.jpg" alt="Isti maltezer posle tretmana" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block"><span style="position:absolute;left:14px;bottom:14px;background:#FFF8F2;color:#4E321B;font-weight:600;font-size:13px;letter-spacing:.08em;padding:6px 10px;border-radius:6px">POSLE</span></div>
+      <div style="border-radius:20px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/galerija-enterijer.jpg" alt="Kutak salona sa psima koji odmaraju" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+      <div style="border-radius:20px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/galerija-boutique.jpg" alt="ŠAPA Boutique" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+      <div style="border-radius:20px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/galerija-kafa.jpg" alt="Kafa i čaj za vlasnike dok čekaju" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+      <div style="border-radius:20px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/galerija-pas-na-tretmanu.jpg" alt="Četkanje psa na grooming stolu" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{ showTrust }}" hint-placeholder-val="{{ true }}">
+<section id="poverenje" data-screen-label="07 Poverenje" style="padding:clamp(80px,11vw,136px) 24px;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px clamp(40px,6vw,88px);align-items:center">
+    <div data-reveal="true" style="aspect-ratio:4/4.4;border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/groomer.jpg" alt="Andrea, vlasnica i groomer ŠAPE, sa dva psa" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block"></div>
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:16ch;text-wrap:balance">Upoznajte Andreu</h2>
+      <p style="max-width:46ch;color:#5A4A3B;margin-top:20px">Andrea vodi ŠAPU i sama radi sa svakim psom, od prvog kupanja do poslednjeg poteza makazama.</p>
+      <p style="max-width:46ch;color:#5A4A3B;margin-top:14px">Pre nego što počne, pusti psa da se opusti i upozna prostor. Vas pita za dlaku i navike, jer svog psa najbolje znate vi.</p>
+      <div style="margin-top:32px;border-top:1px solid #D8C3A5">
+        <div style="display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #D8C3A5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;fill:none;stroke:#4E321B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l4 4 10-10"></path></svg><span>Kupanje, šišanje i ručno trimovanje</span></div>
+        <div style="display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #D8C3A5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;fill:none;stroke:#4E321B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l4 4 10-10"></path></svg><span>Psi svih veličina, od štenaca do starijih pasa</span></div>
+        <div style="display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid #D8C3A5"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;fill:none;stroke:#4E321B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l4 4 10-10"></path></svg><span>Svaki dan od 8 do 20 časova</span></div>
+      </div>
+      <a href="spa.html" style="display:inline-block;margin-top:28px;font-weight:600;border-bottom:1px solid #4E321B;padding-bottom:2px">Pogledajte tretmane <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+</sc-if>
+
+<section id="kontakt" data-screen-label="08 Zakazivanje" style="padding:clamp(80px,11vw,136px) 24px;background:#4E321B;color:#FFF8F2;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:14ch;text-wrap:balance;color:#FFF8F2">Zakažite termin za svog psa</h2>
+    <p style="max-width:52ch;margin-top:24px;font-size:19px;color:#F7EFDF">Izaberite tretman i dan koji vam odgovara, i recite nam nešto o svom psu. Javićemo vam se da potvrdimo termin, a konačnu cenu dogovaramo pre početka tretmana.</p>
+    <div id="rezervacija" style="margin-top:40px;scroll-margin-top:100px">
+<!-- ===== ŠAPA — ZAKAZIVANJE TERMINA (ne menjati ništa unutar ovog bloka) ===== -->
+<div data-sapa-booking data-bez-naslova data-api="https://script.google.com/macros/s/AKfycbxccywAslkr695axsGDlE2fA6FgS58WMTDeSW0QcHDgFzAYMwVi19LewTe9H7BqlBH8/exec" style="--sapa-font-heading:'Bricolage Grotesque', sans-serif; --sapa-font:'Figtree', sans-serif;"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ infoCols }};gap:0 32px;margin-top:clamp(56px,8vw,88px)">
+      <div style="padding:20px 0;border-top:1px solid #7A5C40"><p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D8C3A5">Instagram</p><a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="display:inline-block;margin-top:6px;font-size:17px;font-weight:500;color:#FFF8F2;border-bottom:1px solid #7A5C40;padding-bottom:2px" style-hover="color:#FFF8F2;border-color:#FFF8F2">@sapa.spa.rs</a></div>
+      <div style="padding:20px 0;border-top:1px solid #7A5C40"><p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D8C3A5">Telefon</p><a href="tel:+381653943643" style="display:inline-block;margin-top:6px;font-size:17px;font-weight:500;color:#FFF8F2;border-bottom:1px solid #7A5C40;padding-bottom:2px" style-hover="color:#FFF8F2;border-color:#FFF8F2">065 394 3643</a></div>
+      <div style="padding:20px 0;border-top:1px solid #7A5C40"><p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D8C3A5">Adresa</p><a href="{{ mapHref }}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:17px;font-weight:500;color:#FFF8F2;border-bottom:1px solid #7A5C40;padding-bottom:2px" style-hover="color:#FFF8F2;border-color:#FFF8F2">Venac vojvode Živojina Mišića 35</a></div>
+      <div style="padding:20px 0;border-top:1px solid #7A5C40"><p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D8C3A5">Email</p><a href="mailto:sapa.pets.rs@gmail.com" style="display:inline-block;margin-top:6px;font-size:17px;font-weight:500;color:#FFF8F2;border-bottom:1px solid #7A5C40;padding-bottom:2px" style-hover="color:#FFF8F2;border-color:#FFF8F2">sapa.pets.rs@gmail.com</a></div>
+      <div style="padding:20px 0;border-top:1px solid #7A5C40"><p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D8C3A5">Radno vreme</p><p style="margin-top:6px;font-size:17px;font-weight:500;color:#FFF8F2">Svaki dan 08:00–20:00</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:#F7EFDF;padding:clamp(72px,9vw,112px) 24px 40px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:{{ footerCols }};gap:48px 40px">
+      <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:84px;width:auto;display:block">
+        <p style="font-size:15px;color:#5A4A3B;max-width:28ch">Grooming salon i boutique za pse i ljude koji ih vole.</p>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Stranice</p>
+        <nav style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px;font-weight:500">
+          <a href="#pocetna" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+          <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+          <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+          <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+          <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Kontakt</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px">
+          <a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a>
+          <a href="tel:+381653943643" style="color:#2F241B" style-hover="color:#4E321B">065 394 3643</a>
+          <a href="mailto:sapa.pets.rs@gmail.com" style="color:#2F241B" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a>
+          <a href="{{ mapHref }}" target="_blank" rel="noopener" style="color:#2F241B" style-hover="color:#4E321B">Venac vojvode Živojina Mišića 35</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
+      <span>© 2026 ŠAPA. Sva prava zadržana.</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="padding:4px 10px;border:1px solid #4E321B;border-radius:6px;color:#4E321B;font-weight:600;font-size:13px">SR</span>
+        <span style="padding:4px 10px;border:1px solid #D8C3A5;border-radius:6px;color:#8A7660;font-size:13px;white-space:nowrap">EN uskoro</span>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}"><div style="height:76px"></div></sc-if>
+</footer>
+
+<sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFF8F2;border-top:1px solid #E9DCC8;padding:12px 16px">
+    <a href="{{ bookingHref }}" data-booking-link="true" style="display:flex;justify-content:center;align-items:center;min-height:52px;background:#4E321B;color:#FFF8F2;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap">ZAKAŽI TERMIN</a>
+  </div>
+</sc-if>
+</x-dc>
+<script>
+/*!
+ * ŠAPA Spa — widget za zakazivanje termina (FRONTEND)
+ * ----------------------------------------------------
+ * Ubacivanje u bilo koji sajt:
+ *   <div id="zakazivanje" data-sapa-booking data-api="https://script.google.com/macros/s/XXXX/exec"></div>
+ *   (ispod toga: ovaj fajl kao script tag, ili ceo njegov sadržaj u script bloku)
+ * Bez data-api radi u DEMO režimu (ništa se ne šalje) — korisno dok pravite dizajn.
+ * Boja se menja sa data-accent="#4E321B". data-bez-naslova sakriva naslov forme
+ * (kad sekcija na sajtu već ima svoj naslov).
+ * Dugme sa data-sapa-usluga="fullgroom" otvara formu sa tom uslugom već izabranom.
+ */
+(function () {
+  'use strict';
+  if (window.SapaBooking && window.SapaBooking.version) { window.SapaBooking.scan(); return; } // već učitano
+
+  // ===== Tekstovi koje slobodno menjate =====
+  var TEXT = {
+    eyebrow: 'Online zakazivanje',
+    title: 'Zakažite termin za svog psa',
+    subtitle: 'Tri kratka koraka, manje od minut. Potvrda stiže odmah na vaš email.',
+    trust: ['Potvrda odmah na email', 'Slobodni termini u realnom vremenu', 'Promena termina jednim pozivom'],
+    steps: ['Tretman', 'Termin', 'Vaši podaci'],
+    serviceQ: 'Koji tretman želite?',
+    sizeQ: 'Koja je veličina vašeg psa?',
+    sizeHint: 'Niste sigurni? Izaberite približno — veličinu potvrđujemo prema rasi i dlaci.',
+    priceNote: 'Konačnu cenu potvrđujemo pre početka tretmana — zavisi od veličine, rase, tipa i stanja dlake.'
+  };
+
+  // Podaci za DEMO režim (u pravom radu stižu sa servera, iz CONFIG u Code.gs)
+  var DEMO_CONFIG = {
+    ok: true, token: 'demo', timezone: 'Europe/Belgrade',
+    salon: { name: 'ŠAPA', phone: '065 394 3643', address: 'Venac vojvode Živojina Mišića 35' },
+    services: [
+      { id: 'higijenski', name: 'Higijenski tretman', description: 'Kupanje, nega i osveženje.', duration: 90, price: '1.800 – 6.000 RSD' },
+      { id: 'fullgroom', name: 'Full Groom', description: 'Kompletna nega, šišanje i oblikovanje frizure.', duration: 150, price: '2.800 – 9.000 RSD' },
+      { id: 'puppy', name: 'Puppy First Spa', description: 'Prvo spa iskustvo za štence do šest meseci.', duration: 45, price: '1.500 – 2.500 RSD' },
+      { id: 'stripping', name: 'Hand Stripping', description: 'Ručno trimovanje oštrodlakih rasa. XL i XXL: cena na upit.', duration: 150, price: '3.500 – 7.000 RSD' },
+      { id: 'dodatne', name: 'Dodatne usluge', description: 'Nokti, uši, šape ili sanitarno šišanje — samostalno.', duration: 30, price: 'od 400 RSD' }
+    ],
+    sizes: [
+      { id: 'xs', name: 'XS', hint: 'mini rase', extra: 0 },
+      { id: 's', name: 'S', hint: 'male rase', extra: 0 },
+      { id: 'm', name: 'M', hint: 'srednje rase', extra: 30 },
+      { id: 'l', name: 'L', hint: 'veće rase', extra: 30 },
+      { id: 'xl', name: 'XL', hint: 'velike rase', extra: 60 },
+      { id: 'xxl', name: 'XXL', hint: 'džinovske rase', extra: 90 }
+    ],
+    workingDays: [0, 1, 2, 3, 4, 5, 6], closedDates: [], maxDaysAhead: 60,
+    minFillSeconds: 0, tokenMaxAgeMin: 60, powDifficulty: 2
+  };
+  var DEMO_HOURS = [8 * 60, 20 * 60]; // radno vreme za DEMO termine
+
+  var DAYS = ['nedelja', 'ponedeljak', 'utorak', 'sreda', 'četvrtak', 'petak', 'subota'];
+  var DAYS_SHORT = ['Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub', 'Ned'];
+  var MONTHS = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
+  var MONTHS_GEN = ['januara', 'februara', 'marta', 'aprila', 'maja', 'juna', 'jula', 'avgusta', 'septembra', 'oktobra', 'novembra', 'decembra'];
+  var EMAIL_RE = /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+
+  var FIELDS = [
+    { key: 'ownerName', label: 'Ime i prezime', type: 'text', autocomplete: 'name', max: 60, required: true,
+      check: function (v) { return v.length >= 2 && /^[\p{L}\s.'-]+$/u.test(v) ? '' : 'Upišite ime i prezime.'; } },
+    { key: 'phone', label: 'Telefon', type: 'tel', autocomplete: 'tel', max: 25, required: true, placeholder: '06x xxx xxxx',
+      check: function (v) { var d = v.replace(/\D/g, ''); return /^[+\d\s\/().-]+$/.test(v) && d.length >= 8 && d.length <= 15 ? '' : 'Upišite ispravan broj telefona.'; } },
+    { key: 'email', label: 'Email (stiže potvrda)', type: 'email', autocomplete: 'email', max: 100, required: true,
+      check: function (v) { return EMAIL_RE.test(v) ? '' : 'Upišite ispravnu email adresu.'; } },
+    { key: 'petName', label: 'Ime psa', type: 'text', autocomplete: 'off', max: 40, required: true,
+      check: function (v) { return v && /^[\p{L}\p{N}\s.'-]+$/u.test(v) ? '' : 'Kako se zove vaš pas?'; } },
+    { key: 'breed', label: 'Rasa (opciono)', type: 'text', autocomplete: 'off', max: 60,
+      check: function (v) { return !v || /^[\p{L}\p{N}\s.,'()\/-]+$/u.test(v) ? '' : 'Rasa sadrži nedozvoljene znakove.'; } },
+    { key: 'note', label: 'Napomena (opciono)', type: 'textarea', max: 500, placeholder: 'Npr. ućebana dlaka, plaši se fena, želite i sečenje noktiju…',
+      check: function (v) { return /(https?:\/\/|www\.|<|>)/i.test(v) ? 'Napomena ne sme da sadrži linkove.' : ''; } }
+  ];
+
+  // ---------- pomoćne funkcije ----------
+  function h(tag, props) {
+    var el = document.createElement(tag);
+    if (props) for (var k in props) {
+      var v = props[k];
+      if (v == null || v === false) continue;
+      if (k === 'class') el.className = v;
+      else if (k === 'text') el.textContent = v; // textContent = bez XSS rizika
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    add(el, Array.prototype.slice.call(arguments, 2));
+    return el;
+  }
+  function add(el, kids) {
+    kids.forEach(function (c) {
+      if (c == null || c === false) return;
+      if (Array.isArray(c)) add(el, c);
+      else el.appendChild(typeof c === 'object' ? c : document.createTextNode(String(c)));
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return y + '-' + pad(m) + '-' + pad(d); }
+  function utc(s) { var p = s.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]); }
+  function addDays(s, n) { var d = new Date(utc(s) + n * 86400000); return ymd(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate()); }
+  function dow(s) { return new Date(utc(s)).getUTCDay(); }
+  function toMin(t) { var p = t.split(':').map(Number); return p[0] * 60 + p[1]; }
+  function fromMin(m) { return pad(Math.floor(m / 60)) + ':' + pad(m % 60); }
+  function humanDate(s) { var p = s.split('-').map(Number); return DAYS[dow(s)] + ', ' + p[2] + '. ' + MONTHS_GEN[p[1] - 1]; }
+  function todayIn(tz) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+    catch (e) { var d = new Date(); return ymd(d.getFullYear(), d.getMonth() + 1, d.getDate()); }
+  }
+  function nowMinIn(tz) {
+    try { var p = new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); return toMin(p); }
+    catch (e) { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+  }
+  function delay(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function getJSON(url) { return fetch(url, { method: 'GET', credentials: 'omit' }).then(function (r) { return r.json(); }); }
+
+  // SHA-256 (za proof-of-work zaštitu)
+  function sha256(ascii) {
+    function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+    var maxWord = Math.pow(2, 32), i, j, result = '', words = [], bitLen = ascii.length * 8;
+    var hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [], pc = k.length, comp = {};
+    for (var c = 2; pc < 64; c++) {
+      if (!comp[c]) {
+        for (i = 0; i < 313; i += c) comp[i] = c;
+        hash[pc] = (Math.pow(c, 0.5) * maxWord) | 0;
+        k[pc++] = (Math.pow(c, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += '\x80';
+    while (ascii.length % 64 - 56) ascii += '\x00';
+    for (i = 0; i < ascii.length; i++) { j = ascii.charCodeAt(i); words[i >> 2] |= j << ((3 - i) % 4) * 8; }
+    words[words.length] = (bitLen / maxWord) | 0;
+    words[words.length] = bitLen;
+    for (j = 0; j < words.length;) {
+      var w = words.slice(j, j += 16), old = hash;
+      hash = hash.slice(0, 8);
+      for (i = 0; i < 64; i++) {
+        var w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+        var t1 = hash[7] + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
+          (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) | 0);
+        var t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(t1 + t2) | 0].concat(hash);
+        hash[4] = (hash[4] + t1) | 0;
+      }
+      for (i = 0; i < 8; i++) hash[i] = (hash[i] + old[i]) | 0;
+    }
+    for (i = 0; i < 8; i++) for (j = 3; j + 1; j--) { var b = (hash[i] >> (j * 8)) & 255; result += (b < 16 ? '0' : '') + b.toString(16); }
+    return result;
+  }
+
+  // ---------- widget ----------
+  function Widget(host, opts) {
+    this.host = host;
+    this.api = (opts.api || '').trim();
+    this.demo = !this.api;
+    if (opts.accent) host.style.setProperty('--sapa-accent', opts.accent);
+    this.noHeader = !!opts.noHeader;
+    this.root = host.shadowRoot || (host.attachShadow ? host.attachShadow({ mode: 'open' }) : host);
+    this.root.textContent = '';
+    this.root.appendChild(h('style', { text: CSS }));
+    this.view = h('div', { class: 'sapa', 'aria-live': 'polite' });
+    this.root.appendChild(this.view);
+    this.slotReq = 0;
+    this.reset();
+  }
+
+  Widget.prototype.reset = function () {
+    this.s = {
+      step: 0, cfg: null, fatal: false, service: null, size: null, date: null, time: null,
+      slots: null, slotsLoading: false, slotsError: false, month: null,
+      form: { ownerName: '', phone: '', email: '', petName: '', breed: '', note: '', consent: false },
+      errors: {}, error: '', sending: false, done: null, token: null, tokenAt: 0
+    };
+    this.render();
+    var self = this;
+    this.fetchInit().then(function (cfg) {
+      self.s.cfg = cfg;
+      self.s.month = todayIn(cfg.timezone).slice(0, 7);
+      self.s.step = 1;
+      self.render();
+      if (self.pendingService) { self.selectService(self.pendingService); self.pendingService = null; }
+    }).catch(function () { self.s.fatal = true; self.render(); });
+  };
+
+  // Unapred izabrana usluga (dugme "Zakaži" na kartici usluge na sajtu)
+  Widget.prototype.selectService = function (id) {
+    var s = this.s;
+    if (this.host.scrollIntoView) this.host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!s.cfg) { this.pendingService = id; return; }
+    if (!s.cfg.services.some(function (x) { return x.id === id; })) return;
+    if (s.done) { this.pendingService = id; this.reset(); return; }
+    if (s.service !== id) { s.service = id; s.date = null; s.time = null; s.slots = null; }
+    s.step = 1; s.error = '';
+    this.render();
+  };
+
+  Widget.prototype.fetchInit = function () {
+    var self = this;
+    var p = this.demo ? Promise.resolve(JSON.parse(JSON.stringify(DEMO_CONFIG))) : getJSON(this.api + '?action=init');
+    return p.then(function (cfg) {
+      if (!cfg || !cfg.ok) throw new Error('init');
+      self.s.token = cfg.token;
+      self.s.tokenAt = Date.now();
+      self.startPow(cfg.powDifficulty);
+      return cfg;
+    });
+  };
+
+  // Proof-of-work: browser u pozadini traži broj čiji hash počinje nulama (dok korisnik popunjava formu)
+  Widget.prototype.startPow = function (diff) {
+    var token = this.s.token;
+    var prefix = new Array(diff + 1).join('0');
+    this.powPromise = new Promise(function (resolve) {
+      var n = 0;
+      (function chunk() {
+        for (var end = n + 4000; n < end; n++) {
+          if (sha256(token + ':' + n).slice(0, diff) === prefix) return resolve(String(n));
+        }
+        setTimeout(chunk, 0);
+      })();
+    });
+  };
+
+  Widget.prototype.ensureFreshToken = function () {
+    var s = this.s, maxAge = (s.cfg.tokenMaxAgeMin - 5) * 60000;
+    if (this.demo || (s.token && Date.now() - s.tokenAt < maxAge)) return Promise.resolve();
+    var self = this;
+    return getJSON(this.api + '?action=init').then(function (r) {
+      if (!r || !r.ok) throw new Error('init');
+      s.token = r.token; s.tokenAt = Date.now();
+      s.cfg.powDifficulty = r.powDifficulty;
+      self.startPow(r.powDifficulty);
+    });
+  };
+
+  Widget.prototype.go = function (step) {
+    this.s.step = step;
+    this.s.error = '';
+    this.render();
+    var top = this.host.getBoundingClientRect().top;
+    if (top < 0 && this.host.scrollIntoView) this.host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  Widget.prototype.duration = function () {
+    var s = this.s, sv = this.service(), sz = this.size();
+    return sv && sz ? sv.duration + sz.extra : 0;
+  };
+  Widget.prototype.service = function () { var id = this.s.service; return this.s.cfg.services.filter(function (x) { return x.id === id; })[0]; };
+  Widget.prototype.size = function () { var id = this.s.size; return this.s.cfg.sizes.filter(function (x) { return x.id === id; })[0]; };
+
+  Widget.prototype.dayEnabled = function (d) {
+    var c = this.s.cfg, today = todayIn(c.timezone);
+    return d >= today && d <= addDays(today, c.maxDaysAhead) &&
+      c.workingDays.indexOf(dow(d)) !== -1 && c.closedDates.indexOf(d) === -1;
+  };
+
+  Widget.prototype.pickDate = function (d) {
+    var s = this.s, self = this, req = ++this.slotReq;
+    s.date = d; s.time = null; s.slots = null; s.slotsLoading = true; s.slotsError = false; s.error = '';
+    this.render();
+    this.fetchSlots(d).then(function (slots) {
+      if (req !== self.slotReq) return;
+      s.slots = slots; s.slotsLoading = false; self.render();
+    }).catch(function () {
+      if (req !== self.slotReq) return;
+      s.slotsLoading = false; s.slotsError = true; self.render();
+    });
+  };
+
+  Widget.prototype.fetchSlots = function (d) {
+    var s = this.s, dur = this.duration();
+    if (this.demo) {
+      var out = [], close = DEMO_HOURS[1], today = todayIn(s.cfg.timezone), now = nowMinIn(s.cfg.timezone);
+      for (var t = DEMO_HOURS[0]; t + dur <= close; t += 30) {
+        if (d === today && t < now + 120) continue;
+        if (sha256(d + t).charCodeAt(0) % 3 === 0) continue; // demo "zauzeti" termini
+        out.push(fromMin(t));
+      }
+      return delay(350).then(function () { return out; });
+    }
+    var url = this.api + '?action=slots&date=' + encodeURIComponent(d) +
+      '&service=' + encodeURIComponent(s.service) + '&size=' + encodeURIComponent(s.size);
+    return getJSON(url).then(function (r) { if (!r.ok) throw new Error(r.error); return r.slots; });
+  };
+
+  Widget.prototype.validate = function () {
+    var f = this.s.form, errors = {};
+    FIELDS.forEach(function (fd) {
+      var v = (f[fd.key] || '').trim();
+      var msg = fd.check(v);
+      if (msg) errors[fd.key] = msg;
+    });
+    if (!f.consent) errors.consent = 'Potrebna je vaša saglasnost.';
+    this.s.errors = errors;
+    return Object.keys(errors).length === 0;
+  };
+
+  Widget.prototype.submit = function (e, retried) {
+    if (e) e.preventDefault();
+    var s = this.s, self = this;
+    if (s.sending) return;
+    if (!this.validate()) {
+      this.render();
+      var first = this.root.querySelector('[aria-invalid="true"]');
+      if (first) first.focus();
+      return;
+    }
+    var hp = this.root.querySelector('input[name="website"]');
+    s.sending = true; s.error = ''; this.render();
+
+    this.ensureFreshToken()
+      .then(function () { return self.powPromise; })
+      .then(function (pow) {
+        var wait = s.cfg.minFillSeconds * 1000 - (Date.now() - s.tokenAt) + 400;
+        return delay(Math.max(0, wait)).then(function () { return pow; });
+      })
+      .then(function (pow) {
+        var f = s.form, data = {
+          token: s.token, pow: pow, website: hp ? hp.value : '',
+          service: s.service, size: s.size, date: s.date, time: s.time,
+          ownerName: f.ownerName.trim(), phone: f.phone.trim(), email: f.email.trim(),
+          petName: f.petName.trim(), breed: f.breed.trim(), note: f.note.trim(), consent: f.consent === true
+        };
+        if (self.demo) return delay(900).then(function () { return { ok: true, id: 'DEMO-' + Math.floor(1000 + Math.random() * 9000) }; });
+        return fetch(self.api, {
+          method: 'POST', credentials: 'omit', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // "simple request" — bez CORS preflight-a
+          body: JSON.stringify(data)
+        }).then(function (r) { return r.json(); });
+      })
+      .then(function (res) {
+        s.sending = false;
+        if (res.ok) { s.done = { id: res.id }; self.go(4); return; }
+        if (res.code === 'token' && !retried) { s.tokenAt = 0; return self.submit(null, true); }
+        if (res.code === 'slot') { // neko je u međuvremenu uzeo termin → nazad na izbor vremena
+          s.step = 2;
+          self.pickDate(s.date);
+          s.error = res.error;
+          self.render();
+          return;
+        }
+        s.error = res.error || 'Nešto nije u redu. Pokušajte ponovo.';
+        self.render();
+      })
+      .catch(function () {
+        s.sending = false;
+        s.error = 'Veza sa serverom nije uspela. Proverite internet i pokušajte ponovo, ili nas pozovite na ' + s.cfg.salon.phone + '.';
+        self.render();
+      });
+  };
+
+  // ---------- prikaz ----------
+  Widget.prototype.render = function () {
+    var s = this.s, v = this.view;
+    v.textContent = '';
+    if (!this.noHeader) v.appendChild(this.header());
+    else if (this.demo) v.appendChild(h('p', { class: 'eyebrow' }, h('span', { class: 'demo' }, 'DEMO')));
+    if (s.fatal) {
+      v.appendChild(h('div', { class: 'alert' }, 'Zakazivanje trenutno nije dostupno. Molimo pozovite nas — rado ćemo vam pronaći termin.'));
+      return;
+    }
+    if (!s.cfg) { v.appendChild(h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Učitavam slobodne termine…')); return; }
+    if (s.step === 4) { v.appendChild(this.success()); return; }
+    v.appendChild(this.progress());
+    v.appendChild([this.step1, this.step2, this.step3][s.step - 1].call(this));
+  };
+
+  Widget.prototype.header = function () {
+    return h('header', { class: 'head' },
+      h('p', { class: 'eyebrow' }, TEXT.eyebrow, this.demo ? h('span', { class: 'demo' }, 'DEMO') : null),
+      h('h2', { class: 'title' }, TEXT.title),
+      h('p', { class: 'sub' }, TEXT.subtitle),
+      h('ul', { class: 'trust' }, TEXT.trust.map(function (t) { return h('li', null, h('span', { class: 'tick', 'aria-hidden': 'true' }, '✓'), t); }))
+    );
+  };
+
+  Widget.prototype.progress = function () {
+    var cur = this.s.step;
+    return h('ol', { class: 'progress', 'aria-label': 'Koraci' }, TEXT.steps.map(function (label, i) {
+      var n = i + 1;
+      return h('li', { class: n < cur ? 'done' : n === cur ? 'active' : '', 'aria-current': n === cur ? 'step' : null },
+        h('span', { class: 'num' }, n < cur ? '✓' : String(n)), h('span', { class: 'lbl' }, label));
+    }));
+  };
+
+  Widget.prototype.step1 = function () {
+    var s = this.s, self = this;
+    var services = h('div', { class: 'services', role: 'radiogroup', 'aria-label': 'Usluga' }, s.cfg.services.map(function (sv) {
+      var on = s.service === sv.id;
+      return h('button', {
+        type: 'button', class: 'service' + (on ? ' on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false',
+        onclick: function () { if (s.service !== sv.id) { s.service = sv.id; s.time = null; s.slots = null; s.date = null; } self.render(); }
+      },
+        h('span', { class: 'svc-top' }, h('span', { class: 'svc-name' }, sv.name), h('span', { class: 'svc-price' }, sv.price)),
+        h('span', { class: 'svc-desc' }, sv.description),
+        h('span', { class: 'svc-dur' }, '≈ ' + sv.duration + ' min')
+      );
+    }));
+    var sizes = h('div', { class: 'sizes', role: 'radiogroup', 'aria-label': 'Veličina psa' }, s.cfg.sizes.map(function (z) {
+      var on = s.size === z.id;
+      return h('button', {
+        type: 'button', class: 'chip' + (on ? ' on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false',
+        onclick: function () { if (s.size !== z.id) { s.size = z.id; s.time = null; s.slots = null; s.date = null; } self.render(); }
+      }, h('b', null, z.name), h('small', null, z.hint));
+    }));
+    var ready = s.service && s.size;
+    return h('section', { class: 'step' },
+      h('h3', null, TEXT.serviceQ), services,
+      h('h3', null, TEXT.sizeQ), sizes,
+      h('p', { class: 'hint' }, TEXT.sizeHint),
+      h('div', { class: 'foot' },
+        h('span', { class: 'meta' }, ready ? 'Trajanje oko ' + this.duration() + ' min · ' + this.service().price : 'Izaberite tretman i veličinu psa'),
+        h('button', { type: 'button', class: 'btn primary', disabled: !ready, onclick: function () { self.go(2); } }, 'Izaberi termin →')
+      )
+    );
+  };
+
+  Widget.prototype.step2 = function () {
+    var s = this.s, self = this, c = s.cfg, today = todayIn(c.timezone);
+    var ym = s.month.split('-').map(Number), y = ym[0], m = ym[1];
+    var first = ymd(y, m, 1), daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
+    var offset = (dow(first) + 6) % 7;
+    var minMonth = today.slice(0, 7), maxMonth = addDays(today, c.maxDaysAhead).slice(0, 7);
+    function shift(n) { var d = new Date(Date.UTC(y, m - 1 + n, 1)); s.month = d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1); self.render(); }
+
+    var grid = h('div', { class: 'cal-grid' }, DAYS_SHORT.map(function (d) { return h('span', { class: 'cal-dow' }, d); }));
+    for (var i = 0; i < offset; i++) grid.appendChild(h('span'));
+    for (var d = 1; d <= daysInMonth; d++) {
+      (function (ds, dn) {
+        var ok = self.dayEnabled(ds);
+        grid.appendChild(h('button', {
+          type: 'button', class: 'day' + (ds === s.date ? ' on' : '') + (ds === today ? ' today' : ''),
+          disabled: !ok, 'aria-pressed': ds === s.date ? 'true' : 'false', 'aria-label': humanDate(ds),
+          onclick: function () { self.pickDate(ds); }
+        }, String(dn)));
+      })(ymd(y, m, d), d);
+    }
+
+    var slotsBox;
+    if (!s.date) slotsBox = h('p', { class: 'hint' }, '← Izaberite dan u kalendaru da vidite slobodne termine.');
+    else if (s.slotsLoading) slotsBox = h('div', { class: 'loading' }, h('span', { class: 'spinner' }), 'Tražim slobodne termine…');
+    else if (s.slotsError) slotsBox = h('p', { class: 'hint' }, 'Nismo uspeli da učitamo termine. ', h('button', { type: 'button', class: 'link', onclick: function () { self.pickDate(s.date); } }, 'Pokušaj ponovo'));
+    else if (!s.slots || !s.slots.length) slotsBox = h('p', { class: 'hint' }, 'Ovog dana nema slobodnih termina. Probajte neki od narednih dana.');
+    else slotsBox = h('div', { class: 'slots', role: 'radiogroup', 'aria-label': 'Vreme' }, s.slots.map(function (t) {
+      var on = s.time === t;
+      return h('button', { type: 'button', class: 'slot' + (on ? ' on' : ''), role: 'radio', 'aria-checked': on ? 'true' : 'false',
+        onclick: function () { s.time = t; s.error = ''; self.render(); } }, t);
+    }));
+
+    return h('section', { class: 'step' },
+      s.error ? h('div', { class: 'alert' }, s.error) : null,
+      h('div', { class: 'cal-wrap' },
+        h('div', { class: 'cal' },
+          h('div', { class: 'cal-head' },
+            h('button', { type: 'button', class: 'nav', disabled: s.month <= minMonth, 'aria-label': 'Prethodni mesec', onclick: function () { shift(-1); } }, '‹'),
+            h('b', null, MONTHS[m - 1] + ' ' + y),
+            h('button', { type: 'button', class: 'nav', disabled: s.month >= maxMonth, 'aria-label': 'Sledeći mesec', onclick: function () { shift(1); } }, '›')
+          ),
+          grid
+        ),
+        h('div', { class: 'times' },
+          h('h3', null, s.date ? humanDate(s.date) : 'Slobodni termini'),
+          slotsBox
+        )
+      ),
+      h('div', { class: 'foot' },
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () { self.go(1); } }, '← Nazad'),
+        h('button', { type: 'button', class: 'btn primary', disabled: !s.time, onclick: function () { self.go(3); } }, 'Dalje →')
+      )
+    );
+  };
+
+  Widget.prototype.step3 = function () {
+    var s = this.s, self = this, sv = this.service(), sz = this.size();
+    var end = fromMin(toMin(s.time) + this.duration());
+
+    var summary = h('div', { class: 'summary' },
+      h('div', null, h('small', null, 'Tretman'), h('b', null, sv.name), h('span', null, 'Veličina ' + sz.name + ' · ' + sv.price),
+        h('button', { type: 'button', class: 'link', onclick: function () { self.go(1); } }, 'Izmeni')),
+      h('div', null, h('small', null, 'Termin'), h('b', null, humanDate(s.date)), h('span', null, s.time + ' – ' + end),
+        h('button', { type: 'button', class: 'link', onclick: function () { self.go(2); } }, 'Izmeni'))
+    );
+
+    var fields = FIELDS.map(function (fd) {
+      var id = 'sapa-' + fd.key, err = s.errors[fd.key];
+      var attrs = {
+        id: id, name: fd.key, maxlength: String(fd.max), autocomplete: fd.autocomplete, placeholder: fd.placeholder,
+        required: fd.required, 'aria-invalid': err ? 'true' : 'false', 'aria-describedby': err ? id + '-err' : null,
+        oninput: function (e) { s.form[fd.key] = e.target.value; if (s.errors[fd.key]) { delete s.errors[fd.key]; e.target.setAttribute('aria-invalid', 'false'); var m = self.root.getElementById(id + '-err'); if (m) m.remove(); } }
+      };
+      var input;
+      if (fd.type === 'textarea') { attrs.rows = '3'; input = h('textarea', attrs); input.value = s.form[fd.key]; }
+      else { attrs.type = fd.type; input = h('input', attrs); input.value = s.form[fd.key]; }
+      return h('div', { class: 'field' + (fd.type === 'textarea' ? ' wide' : '') },
+        h('label', { for: id }, fd.label), input,
+        err ? h('span', { class: 'err', id: id + '-err' }, err) : null);
+    });
+
+    var consent = h('input', { type: 'checkbox', id: 'sapa-consent', 'aria-invalid': s.errors.consent ? 'true' : 'false',
+      onchange: function (e) { s.form.consent = e.target.checked; } });
+    consent.checked = s.form.consent;
+
+    // Honeypot: polje nevidljivo za ljude, botovi ga popune
+    var honeypot = h('div', { class: 'hp', 'aria-hidden': 'true' },
+      h('label', null, 'Website', h('input', { type: 'text', name: 'website', tabindex: '-1', autocomplete: 'off' })));
+
+    return h('form', { class: 'step', novalidate: true, onsubmit: function (e) { self.submit(e); } },
+      summary,
+      h('h3', null, 'Još samo par podataka'),
+      h('div', { class: 'fields' }, fields),
+      honeypot,
+      h('label', { class: 'consent', for: 'sapa-consent' }, consent,
+        h('span', null, 'Saglasan/na sam da ' + s.cfg.salon.name + ' koristi moje podatke isključivo radi zakazivanja i podsećanja na termin.')),
+      s.errors.consent ? h('span', { class: 'err' }, s.errors.consent) : null,
+      s.error ? h('div', { class: 'alert', role: 'alert' }, s.error) : null,
+      h('div', { class: 'foot' },
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () { self.go(2); } }, '← Nazad'),
+        h('button', { type: 'submit', class: 'btn primary big', disabled: s.sending },
+          s.sending ? [h('span', { class: 'spinner light' }), 'Rezervišem…'] : 'Potvrdi rezervaciju')
+      ),
+      h('p', { class: 'fine' }, TEXT.priceNote),
+      h('p', { class: 'fine' }, 'Promena ili otkazivanje: pozovite ', h('a', { href: 'tel:' + s.cfg.salon.phone.replace(/[^\d+]/g, '') }, s.cfg.salon.phone))
+    );
+  };
+
+  Widget.prototype.success = function () {
+    var s = this.s, self = this, sv = this.service(), c = s.cfg;
+    var endMin = toMin(s.time) + this.duration();
+    var stamp = function (t) { return s.date.replace(/-/g, '') + 'T' + t.replace(':', '') + '00'; };
+    var cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+      '&text=' + encodeURIComponent(c.salon.name + ' — ' + sv.name + ' (' + s.form.petName.trim() + ')') +
+      '&dates=' + stamp(s.time) + '/' + stamp(fromMin(endMin)) +
+      '&ctz=' + encodeURIComponent(c.timezone) +
+      '&location=' + encodeURIComponent(c.salon.address) +
+      '&details=' + encodeURIComponent('Šifra rezervacije: ' + s.done.id + '\nTelefon salona: ' + c.salon.phone);
+
+    return h('section', { class: 'success' },
+      h('div', { class: 'badge', 'aria-hidden': 'true' }, '🐾'),
+      h('h3', null, 'Vidimo se, ' + s.form.petName.trim() + '!'),
+      h('p', null, 'Termin je rezervisan za ', h('b', null, humanDate(s.date) + ' u ' + s.time + 'h'), '.'),
+      h('p', { class: 'muted' }, this.demo ? 'DEMO režim — ništa nije poslato.' : 'Potvrdu smo poslali na ' + s.form.email.trim() + '.'),
+      h('p', { class: 'code' }, 'Šifra: ', h('b', null, s.done.id)),
+      h('div', { class: 'actions' },
+        h('a', { class: 'btn primary', href: cal, target: '_blank', rel: 'noopener noreferrer' }, '📅 Dodaj u kalendar'),
+        h('button', { type: 'button', class: 'btn ghost', onclick: function () { self.reset(); } }, 'Zakaži još jedan termin')
+      ),
+      h('p', { class: 'fine' }, '📍 ' + c.salon.address + ' · 📞 ', h('a', { href: 'tel:' + c.salon.phone.replace(/[^\d+]/g, '') }, c.salon.phone))
+    );
+  };
+
+  // ---------- stilovi (izolovani u Shadow DOM-u, ne utiču na vaš sajt) ----------
+  var CSS = [
+    ':host{all:initial;display:block;font-family:var(--sapa-font,inherit);line-height:1.45;color:var(--sapa-text,#2F241B);',
+    '--a:var(--sapa-accent,#4E321B);--a2:var(--sapa-accent-soft,#F3E7D7);--bg:var(--sapa-bg,#FFF8F2);--card:var(--sapa-card,#ffffff);',
+    '--line:var(--sapa-line,#E8DAC6);--muted:var(--sapa-muted,#5A4A3B);--err:#b3261e;--r:14px;--hf:var(--sapa-font-heading,inherit)}',
+    '*{box-sizing:border-box;font-family:inherit}',
+    '.title,h3,.svc-name,.success h3,.cal-head b{font-family:var(--hf)}',
+    '.sapa{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:32px;max-width:780px;margin:0 auto;box-shadow:0 10px 40px -20px rgba(80,40,20,.25)}',
+    '.head{text-align:center;margin-bottom:22px}',
+    '.eyebrow{margin:0 0 6px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a);font-weight:700}',
+    '.demo{margin-left:8px;background:#2b2320;color:#fff;border-radius:6px;padding:2px 6px;font-size:10px;letter-spacing:.08em}',
+    '.title{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.15;font-weight:700}',
+    '.sub{margin:8px auto 0;color:var(--muted);max-width:46ch}',
+    '.trust{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:13px;color:var(--muted)}',
+    '.tick{color:var(--a);font-weight:700;margin-right:5px}',
+    '.progress{list-style:none;display:flex;gap:8px;padding:0;margin:0 0 22px}',
+    '.progress li{flex:1;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--muted);font-size:14px}',
+    '.progress .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--a2);color:var(--a);font-weight:700;font-size:13px;flex:none}',
+    '.progress .active{border-color:var(--a);color:inherit;font-weight:600}',
+    '.progress .active .num,.progress .done .num{background:var(--a);color:#fff}',
+    'h3{font-size:17px;margin:20px 0 10px}',
+    '.step>h3:first-child{margin-top:0}',
+    'button{font:inherit;color:inherit;cursor:pointer}',
+    'button:disabled{cursor:not-allowed}',
+    'button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 45%,transparent);outline-offset:2px}',
+    '.services{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}',
+    '.service{text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s,box-shadow .15s}',
+    '.service:hover{border-color:var(--a);transform:translateY(-1px)}',
+    '.service.on{border-color:var(--a);background:var(--a2);box-shadow:0 0 0 1px var(--a) inset}',
+    '.svc-top{display:flex;flex-direction:column;gap:2px}',
+    '.svc-name{font-weight:700}',
+    '.svc-price{font-size:13px;color:var(--a);font-weight:700;white-space:nowrap}',
+    '.svc-desc{font-size:13.5px;color:var(--muted)}',
+    '.svc-dur{font-size:12px;color:var(--muted)}',
+    '.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}',
+    '.chip{background:var(--card);border:1.5px solid var(--line);border-radius:var(--r);padding:12px;display:flex;flex-direction:column;align-items:center;gap:2px}',
+    '.chip small{color:var(--muted);font-size:12.5px}',
+    '.chip:hover{border-color:var(--a)}',
+    '.chip.on{border-color:var(--a);background:var(--a2);box-shadow:0 0 0 1px var(--a) inset}',
+    '.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px;flex-wrap:wrap}',
+    '.meta{color:var(--muted);font-size:14px}',
+    '.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:700;font-size:15px;border:1.5px solid transparent;text-decoration:none;transition:filter .15s,transform .15s}',
+    '.btn.primary{background:var(--a);color:#fff;margin-left:auto}',
+    '.btn.primary:hover:not(:disabled){filter:brightness(1.2);transform:translateY(-1px)}',
+    '.btn.primary:disabled{opacity:.45}',
+    '.btn.big{padding:14px 28px;font-size:16px}',
+    '.btn.ghost{background:transparent;border-color:var(--line);color:inherit}',
+    '.link{background:none;border:0;padding:0;color:var(--a);font-weight:600;text-decoration:underline;font-size:13px}',
+    '.cal-wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}',
+    '.cal,.times{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px}',
+    '.times h3{margin:2px 0 12px;font-size:15px}',
+    '.times h3::first-letter{text-transform:uppercase}',
+    '.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;text-transform:capitalize}',
+    '.nav{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px;line-height:1}',
+    '.nav:disabled{opacity:.3}',
+    '.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}',
+    '.cal-dow{font-size:11.5px;color:var(--muted);padding:4px 0;font-weight:600}',
+    '.day{aspect-ratio:1;border:0;border-radius:10px;background:var(--a2);font-weight:600;font-size:14px}',
+    '.day:hover:not(:disabled){box-shadow:0 0 0 1.5px var(--a) inset}',
+    '.day:disabled{background:transparent;color:#c9bbb3;font-weight:400}',
+    '.day.today{box-shadow:0 0 0 1px var(--muted) inset}',
+    '.day.on{background:var(--a);color:#fff}',
+    '.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}',
+    '.slot{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 0;font-weight:700;font-variant-numeric:tabular-nums}',
+    '.slot:hover{border-color:var(--a)}',
+    '.slot.on{background:var(--a);border-color:var(--a);color:#fff}',
+    '.hint{color:var(--muted);font-size:14px;margin:6px 0}',
+    '.loading{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;padding:10px 0;justify-content:center}',
+    '.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--a2);border-top-color:var(--a);animation:spin .8s linear infinite;display:inline-block}',
+    '.spinner.light{border-color:rgba(255,255,255,.35);border-top-color:#fff}',
+    '@keyframes spin{to{transform:rotate(360deg)}}',
+    '.summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}',
+    '.summary>div{background:var(--a2);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:2px;align-items:flex-start}',
+    '.summary small{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--a);font-weight:700}',
+    '.summary span{font-size:13.5px;color:var(--muted)}',
+    '.summary b::first-letter{text-transform:uppercase}',
+    '.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}',
+    '.field{display:flex;flex-direction:column;gap:5px}',
+    '.field.wide{grid-column:1/-1}',
+    'label{font-size:13.5px;font-weight:600}',
+    'input[type=text],input[type=tel],input[type=email],textarea{width:100%;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:inherit}',
+    'textarea{resize:vertical;min-height:80px}',
+    'input:focus,textarea:focus{border-color:var(--a);outline:none}',
+    '[aria-invalid=true]{border-color:var(--err)!important}',
+    '.err{color:var(--err);font-size:12.5px}',
+    '.consent{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-weight:400;color:var(--muted);font-size:13.5px}',
+    '.consent input{width:18px;height:18px;margin-top:1px;accent-color:var(--a);flex:none}',
+    '.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}',
+    '.alert{background:#fdecea;color:#7a1c16;border-radius:12px;padding:12px 14px;font-size:14px;margin:14px 0}',
+    '.fine{font-size:12.5px;color:var(--muted);text-align:center;margin:16px 0 0}',
+    '.fine a{color:inherit}',
+    '.success{text-align:center;padding:10px 0}',
+    '.badge{width:72px;height:72px;margin:0 auto 10px;border-radius:50%;background:var(--a2);display:grid;place-items:center;font-size:34px;animation:pop .4s ease-out}',
+    '@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}',
+    '.success h3{font-size:24px;margin:6px 0}',
+    '.success p{margin:6px 0}',
+    '.muted{color:var(--muted)}',
+    '.code{font-size:14px}',
+    '.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}',
+    '.actions .btn.primary{margin-left:0}',
+    '@media (max-width:640px){',
+    '.sapa{padding:20px 16px;border-radius:18px}',
+    '.cal-wrap,.fields,.summary{grid-template-columns:1fr}',
+    '.progress .lbl{display:none}.progress li{justify-content:center}',
+    '.progress .active .lbl{display:inline}',
+    '.btn.primary{flex:1}',
+    '}',
+    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}'
+  ].join('\n');
+
+  // ---------- pokretanje ----------
+  function mount(el, opts) {
+    if (!el || el.__sapa) return el && el.__sapa;
+    el.__sapa = new Widget(el, opts || {});
+    return el.__sapa;
+  }
+  function optsOf(el) {
+    return { api: el.getAttribute('data-api'), accent: el.getAttribute('data-accent'), noHeader: el.hasAttribute('data-bez-naslova') };
+  }
+  // link sa druge stranice: Pocetna.html?usluga=fullgroom#rezervacija
+  var urlService = null, startedAt = Date.now();
+  try { urlService = new URLSearchParams(location.search).get('usluga'); } catch (e) {}
+  function mountAll() {
+    var els = document.querySelectorAll('[data-sapa-booking]');
+    for (var i = 0; i < els.length; i++) {
+      var isNew = !els[i].__sapa;
+      var w = mount(els[i], optsOf(els[i]));
+      // tretman iz linka važi i ako stranica formu iscrta više puta tokom učitavanja
+      if (isNew && urlService && Date.now() - startedAt < 15000) w.selectService(urlService);
+    }
+  }
+  // Bilo koji element sa data-sapa-usluga="id" (npr. dugme na kartici usluge) otvara formu sa tom uslugom
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('[data-sapa-usluga]');
+    if (!t) return;
+    var el = document.querySelector('[data-sapa-booking]');
+    if (!el) return;
+    e.preventDefault();
+    mount(el, optsOf(el)).selectService(t.getAttribute('data-sapa-usluga'));
+  });
+  window.SapaBooking = { version: 2, mount: mount, scan: mountAll, sha256: sha256 };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
+  else mountAll();
+  // Sajtovi koji stranicu iscrtavaju posle učitavanja (npr. Claude Design): forma se pokreće
+  // čim se mesto za nju pojavi, i ponovo ako ga stranica iscrta iznova.
+  if (window.MutationObserver) {
+    var pending = false;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = true;
+      setTimeout(function () { pending = false; mountAll(); }, 50);
+    }).observe(document.documentElement, { childList: true, subtree: true });
+  }
+  window.addEventListener('load', mountAll);
+})();
+
+</script>
+<!-- ===== kraj: ŠAPA — ZAKAZIVANJE TERMINA ===== -->
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Rezervacija&quot;},&quot;instagramUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Kontakt&quot;},&quot;showTrust&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sadržaj&quot;},&quot;stickyMobileCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mobilni&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, menu: false, sel: 0 };
+
+  treatments = [
+    { num: '01', usluga: 'higijenski', name: 'Higijenski tretman', desc: 'Kupanje, sušenje, četkanje, čišćenje ušiju, sečenje noktiju i sanitarno šišanje. Za redovnu negu između većih tretmana.', from: '1.800', range: '1.800 - 6.000 RSD' },
+    { num: '02', usluga: 'fullgroom', name: 'Full Groom', desc: 'Kompletna nega, šišanje i oblikovanje frizure. Za pse čijem tipu dlake šišanje odgovara.', from: '2.800', range: '2.800 - 9.000 RSD' },
+    { num: '03', usluga: 'puppy', name: 'Puppy First Spa', desc: 'Nežan uvodni tretman za štence do šest meseci. Prvo upoznavanje sa kupanjem, fenom i četkom.', from: '1.500', range: '1.500 - 2.500 RSD' },
+    { num: '04', usluga: 'stripping', name: 'Hand Stripping', desc: 'Ručno trimovanje oštrodlakih rasa. Mrtvu dlaku čupamo rukom, a nova raste čvrsta i zadržava boju.', from: '3.500', range: '3.500 - 7.000 RSD za XS-L, XL/XXL na upit' }
+  ];
+
+  needs = [
+    { need: 'Imam štene mlađe od šest meseci', t: 2 },
+    { need: 'Treba mu redovno kupanje i sređivanje', t: 0 },
+    { need: 'Treba mu šišanje i nova frizura', t: 1 },
+    { need: 'Ima oštru, žičanu dlaku (šnauceri, terijeri)', t: 3 }
+  ];
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+
+  renderVals() {
+    // INSTAGRAM: @sapa.spa.rs (može se zameniti u Tweaks, instagramUrl)
+    // REZERVACIJA: dugmad ZAKAŽI TERMIN vode na #rezervacija (mesto za formu u sekciji Kontakt).
+    // Ako forma bude na posebnoj stranici, unesite njen URL u Tweaks (bookingUrl).
+    const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
+    const mobile = this.state.w < 768;
+    const sel = this.state.sel;
+    return {
+      infoCols: this.state.w < 560 ? 'minmax(0,1fr)' : this.state.w < 900 ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))',
+      bookingHref: (this.props.bookingUrl ?? '').trim() || '#rezervacija',
+      igHref: ig,
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
+      igTarget: '_blank',
+      footerCols: this.state.w < 640 ? 'minmax(0,1fr)' : this.state.w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
+      heroCols: this.state.w < 900 ? 'minmax(0,1fr)' : 'minmax(0,1.05fr) minmax(0,1fr)',
+      desktopNav: !mobile,
+      mobileNav: mobile,
+      menuOpen: mobile && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      stickyCta: mobile && (this.props.stickyMobileCta ?? true),
+      showTrust: this.props.showTrust ?? true,
+      treatments: this.treatments,
+      needs: this.needs.map((n, i) => ({
+        need: n.need,
+        onClick: () => this.setState({ sel: i }),
+        bg: i === sel ? '#4E321B' : '#FFF8F2',
+        fg: i === sel ? '#FFF8F2' : '#2F241B',
+        border: i === sel ? '#4E321B' : '#D8C3A5'
+      })),
+      rec: this.treatments[this.needs[sel].t],
+      perks: ['Poslastice za pse', 'Piće i grickalice za vlasnike', '10% popusta u ŠAPI', 'Četiri druženja mesečno, subotom'],
+      activities: ['Zajedničke šetnje pasa', 'Fotografisanje pasa sa profesionalnim fotografom', 'Kreativne radionice, materijal obezbeđujemo mi']
+    };
+  }
+}
+</script>
+</body>
+</html>

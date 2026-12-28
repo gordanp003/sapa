@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/react.production.min.js"></script>
+<script src="assets/js/react-dom.production.min.js"></script>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ŠAPA Kontakt - telefon, adresa i radno vreme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:#4E321B;text-decoration:none}
+a:hover{color:#2F241B}
+button{font-family:inherit}
+/* pokreti */
+a,button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+[data-booking-link]:hover,[data-instagram-link][style*="padding"]:hover{transform:translateY(-2px)}
+main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+main article:hover img,main a:hover img,main [data-zoom]:hover img{transform:scale(1.04)}
+@keyframes sapaRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sapaFade{from{opacity:0}to{opacity:1}}
+main > section:first-child h1{animation:sapaRise .9s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child h1 ~ p,main > section:first-child h1 + div,main > section:first-child div:has(> h1) + div{animation:sapaRise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child img{animation:sapaFade 1.2s .25s ease both}
+[data-faq]{animation:sapaRise .45s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  main > section:not(:first-child) h2,main > section:not(:first-child) h2 + p,main article,main ol > li,main [data-reveal]{animation:sapaRise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
+}
+/* dodatni pokreti */
+@keyframes sapaLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+header nav a{position:relative}
+header nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#9CAF88;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+header nav a:not([aria-current]):hover::after{transform:scaleX(1)}
+main article[style*="border"]{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+main article[style*="border"]:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(78,50,27,.45)}
+main a[href^="#"] span[aria-hidden="true"],main a span[aria-hidden="true"]{display:inline-block;transition:transform .3s ease}
+main a:hover span[aria-hidden="true"]{transform:translateX(4px)}
+main a[href^="#"]:hover span[aria-hidden="true"]{transform:translateY(3px)}
+button[aria-expanded] > span:last-child{transition:transform .3s ease,background-color .3s ease,color .3s ease}
+button[aria-expanded="true"] > span:last-child{transform:rotate(180deg);background:#4E321B;color:#FFF8F2}
+@supports (animation-timeline: view()){
+  main div[style*="overflow:hidden"]:has(> img){animation:sapaClip linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  header > div{animation:sapaHead linear both;animation-timeline:scroll(root);animation-range:0 140px}
+}
+@keyframes sapaClip{from{clip-path:inset(8% 6% 8% 6% round 24px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes sapaHead{from{padding-top:16px;padding-bottom:16px}to{padding-top:10px;padding-bottom:10px}}
+main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:#FFF8F2;border-bottom:1px solid #E9DCC8">
+  <div style="max-width:1148px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="index.html" aria-label="ŠAPA početna" style="display:flex;align-items:center">
+      <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:46px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktopNav }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500">
+        <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+        <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+        <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+        <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+        <a href="kontakt.html" aria-current="page" style="color:#4E321B;font-weight:600;border-bottom:2px solid #9CAF88;padding-bottom:2px">Kontakt</a>
+      </nav>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </sc-if>
+    <sc-if value="{{ mobileNav }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Meni" style="width:48px;height:48px;border:1px solid #D8C3A5;border-radius:8px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="border-top:1px solid #E9DCC8;padding:8px 24px 20px;display:flex;flex-direction:column;font-size:18px;font-weight:500">
+      <a href="index.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Početna</a>
+      <a href="spa.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Spa</a>
+      <a href="boutique.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Boutique</a>
+      <a href="prodavnica.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Prodavnica</a>
+      <a href="kontakt.html" aria-current="page" onClick="{{ closeMenu }}" style="padding:14px 0;color:#4E321B;font-weight:600">Kontakt</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main>
+
+<section id="kontakt" data-screen-label="01 Kontakt" style="padding:clamp(48px,6vw,88px) 24px clamp(80px,10vw,128px)">
+  <div style="max-width:1100px;margin:0 auto">
+    <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;color:#2F241B;text-wrap:balance;font-size:clamp(44px,6vw,80px)">Kontakt</h1>
+    <p style="max-width:48ch;font-size:19px;line-height:1.6;color:#4A3B2D;margin-top:20px">Pozovite nas, pišite nam na Instagramu ili samo svratite. Salon radi svaki dan od 8 do 20 časova, a kafa vas čeka čim uđete.</p>
+    <div style="display:grid;grid-template-columns:{{ splitCols }};gap:48px clamp(40px,6vw,80px);align-items:start;margin-top:clamp(40px,5vw,64px)">
+      <div>
+        <div style="border-top:1px solid #D8C3A5">
+          <div style="display:grid;grid-template-columns:{{ rowCols }};gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #D8C3A5">
+            <span style="font-size:15px;color:#6B5A49">Telefon</span>
+            <a href="tel:+381653943643" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25;color:#2F241B;word-break:break-word" style-hover="color:#4E321B">065 394 3643</a>
+          </div>
+          <div style="display:grid;grid-template-columns:{{ rowCols }};gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #D8C3A5">
+            <span style="font-size:15px;color:#6B5A49">Instagram</span>
+            <a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25;color:#2F241B;word-break:break-word" style-hover="color:#4E321B">@sapa.spa.rs</a>
+          </div>
+          <div style="display:grid;grid-template-columns:{{ rowCols }};gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #D8C3A5">
+            <span style="font-size:15px;color:#6B5A49">Email</span>
+            <a href="mailto:sapa.pets.rs@gmail.com" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25;color:#2F241B;word-break:break-word" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a>
+          </div>
+          <div style="display:grid;grid-template-columns:{{ rowCols }};gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #D8C3A5">
+            <span style="font-size:15px;color:#6B5A49">Adresa</span>
+            <a href="{{ mapHref }}" target="_blank" rel="noopener" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25;color:#2F241B;word-break:break-word" style-hover="color:#4E321B">Venac vojvode Živojina Mišića 35</a>
+          </div>
+          <div style="display:grid;grid-template-columns:{{ rowCols }};gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #D8C3A5">
+            <span style="font-size:15px;color:#6B5A49">Radno vreme</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25">Svaki dan 08:00–20:00</span>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+          <a href="tel:+381653943643" style="background:#4E321B;color:#FFF8F2;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">POZOVITE NAS</a>
+          <a href="{{ mapHref }}" target="_blank" rel="noopener" style="border:1px solid #4E321B;color:#4E321B;padding:17px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF">OTVORI MAPU</a>
+        </div>
+      </div>
+      <div data-reveal="true" style="position:relative;aspect-ratio:{{ mapRatio }};border-radius:24px;overflow:hidden;border:1px solid #D8C3A5;background:#EFE5D5">
+        <iframe src="{{ mapEmbed }}" title="Mapa: ŠAPA, Venac vojvode Živojina Mišića 35" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.18) saturate(.9)"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dolazak" data-screen-label="02 Kada stignete" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:48px clamp(40px,6vw,80px);align-items:center">
+    <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:end">
+      <div style="aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/kontakt-pas.jpg" alt="Pas sedi u kutku salona" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block"></div>
+      <div style="aspect-ratio:4/4.6;border-radius:24px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/kontakt-kafa.jpg" alt="Čaj i kafa za vlasnike u salonu" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+    </div>
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance;max-width:14ch">Kada stignete</h2>
+      <p style="max-width:44ch;color:#5A4A3B;margin-top:16px">Dok je pas na tretmanu, vi sednite uz kafu i razgledajte police. Niko vas ne žuri.</p>
+      <p style="max-width:44ch;color:#5A4A3B;margin-top:14px">Ako vaš pas prvi put dolazi u salon, recite nam to pri zakazivanju. Tako znamo da mu ostavimo više vremena da se navikne.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zakazivanje" data-screen-label="04 Zakazivanje" style="padding:clamp(80px,11vw,136px) 24px;background:#4E321B;color:#FFF8F2">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:14ch;text-wrap:balance;color:#FFF8F2">Želite odmah da zakažete?</h2>
+      <p style="max-width:50ch;margin-top:24px;font-size:19px;color:#F7EFDF">Termin birate sami, preko kratke forme na početnoj strani. Javimo vam se da ga potvrdimo.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#FFF8F2;color:#4E321B;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF;color:#2F241B">ZAKAŽI TERMIN</a>
+      <p style="font-size:15px;color:#D8C3A5">Ili nas pozovite: <a href="tel:+381653943643" style="color:#FFF8F2;border-bottom:1px solid #7A5C40" style-hover="color:#FFF8F2;border-color:#FFF8F2">065 394 3643</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:#F7EFDF;padding:clamp(72px,9vw,112px) 24px 40px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:{{ footerCols }};gap:48px 40px">
+      <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:84px;width:auto;display:block">
+        <p style="font-size:15px;color:#5A4A3B;max-width:28ch">Grooming salon i boutique za pse i ljude koji ih vole.</p>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Stranice</p>
+        <nav style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px;font-weight:500">
+          <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+          <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+          <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+          <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+          <a href="kontakt.html" style="color:#4E321B;font-weight:600">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Kontakt</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px">
+          <a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a>
+          <a href="tel:+381653943643" style="color:#2F241B" style-hover="color:#4E321B">065 394 3643</a>
+          <a href="mailto:sapa.pets.rs@gmail.com" style="color:#2F241B" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a>
+          <a href="{{ mapHref }}" target="_blank" rel="noopener" style="color:#2F241B" style-hover="color:#4E321B">Venac vojvode Živojina Mišića 35</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
+      <span>© 2026 ŠAPA. Sva prava zadržana.</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="padding:4px 10px;border:1px solid #4E321B;border-radius:6px;color:#4E321B;font-weight:600;font-size:13px">SR</span>
+        <span style="padding:4px 10px;border:1px solid #D8C3A5;border-radius:6px;color:#8A7660;font-size:13px;white-space:nowrap">EN uskoro</span>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}"><div style="height:76px"></div></sc-if>
+</footer>
+
+<sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFF8F2;border-top:1px solid #E9DCC8;padding:12px 16px">
+    <a href="{{ bookingHref }}" data-booking-link="true" style="display:flex;justify-content:center;align-items:center;min-height:52px;background:#4E321B;color:#FFF8F2;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap">ZAKAŽI TERMIN</a>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Rezervacija&quot;},&quot;instagramUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Kontakt&quot;},&quot;stickyMobileCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mobilni&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, menu: false };
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+
+  renderVals() {
+    // REZERVACIJA: ZAKAŽI TERMIN vodi na formu na početnoj (index.html#rezervacija), ili na bookingUrl iz Tweaks.
+    const w = this.state.w;
+    const mobile = w < 768;
+    const desk = w >= 960;
+    const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
+    return {
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      igHref: ig,
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
+      desktopNav: !mobile,
+      mobileNav: mobile,
+      menuOpen: mobile && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      stickyCta: mobile && (this.props.stickyMobileCta ?? true),
+      heroCols: w < 900 ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)',
+      threeCols: mobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      splitCols: w < 900 ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)',
+      catCols: desk ? 'repeat(6,minmax(0,1fr))' : mobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      footerCols: w < 640 ? 'minmax(0,1fr)' : w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
+      rowCols: w < 560 ? 'minmax(0,1fr)' : 'minmax(110px,140px) minmax(0,1fr)',
+      mapRatio: w < 900 ? '4/3.4' : '4/4.8',
+      mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent('Venac vojvode Živojina Mišića 35') + '&z=16&output=embed',
+      cardCols: w < 640 ? 'minmax(0,1fr)' : w < 1000 ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))'
+    };
+  }
+}
+</script>
+</body>
+</html>

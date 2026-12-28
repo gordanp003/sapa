@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/react.production.min.js"></script>
+<script src="assets/js/react-dom.production.min.js"></script>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ŠAPA Prodavnica - hrana, nega i oprema za pse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:#4E321B;text-decoration:none}
+a:hover{color:#2F241B}
+button{font-family:inherit}
+/* pokreti */
+a,button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+[data-booking-link]:hover,[data-instagram-link][style*="padding"]:hover{transform:translateY(-2px)}
+main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+main article:hover img,main a:hover img,main [data-zoom]:hover img{transform:scale(1.04)}
+@keyframes sapaRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sapaFade{from{opacity:0}to{opacity:1}}
+main > section:first-child h1{animation:sapaRise .9s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child h1 ~ p,main > section:first-child h1 + div,main > section:first-child div:has(> h1) + div{animation:sapaRise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child img{animation:sapaFade 1.2s .25s ease both}
+[data-faq]{animation:sapaRise .45s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  main > section:not(:first-child) h2,main > section:not(:first-child) h2 + p,main article,main ol > li,main [data-reveal]{animation:sapaRise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
+}
+/* dodatni pokreti */
+@keyframes sapaLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+header nav a{position:relative}
+header nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#9CAF88;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+header nav a:not([aria-current]):hover::after{transform:scaleX(1)}
+main article[style*="border"]{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+main article[style*="border"]:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(78,50,27,.45)}
+main a[href^="#"] span[aria-hidden="true"],main a span[aria-hidden="true"]{display:inline-block;transition:transform .3s ease}
+main a:hover span[aria-hidden="true"]{transform:translateX(4px)}
+main a[href^="#"]:hover span[aria-hidden="true"]{transform:translateY(3px)}
+button[aria-expanded] > span:last-child{transition:transform .3s ease,background-color .3s ease,color .3s ease}
+button[aria-expanded="true"] > span:last-child{transform:rotate(180deg);background:#4E321B;color:#FFF8F2}
+@supports (animation-timeline: view()){
+  main div[style*="overflow:hidden"]:has(> img){animation:sapaClip linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  header > div{animation:sapaHead linear both;animation-timeline:scroll(root);animation-range:0 140px}
+}
+@keyframes sapaClip{from{clip-path:inset(8% 6% 8% 6% round 24px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes sapaHead{from{padding-top:16px;padding-bottom:16px}to{padding-top:10px;padding-bottom:10px}}
+main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:#FFF8F2;border-bottom:1px solid #E9DCC8">
+  <div style="max-width:1148px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="index.html" aria-label="ŠAPA početna" style="display:flex;align-items:center">
+      <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:46px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktopNav }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500">
+        <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+        <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+        <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+        <a href="prodavnica.html" aria-current="page" style="color:#4E321B;font-weight:600;border-bottom:2px solid #9CAF88;padding-bottom:2px">Prodavnica</a>
+        <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+      </nav>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </sc-if>
+    <sc-if value="{{ mobileNav }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Meni" style="width:48px;height:48px;border:1px solid #D8C3A5;border-radius:8px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="border-top:1px solid #E9DCC8;padding:8px 24px 20px;display:flex;flex-direction:column;font-size:18px;font-weight:500">
+      <a href="index.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Početna</a>
+      <a href="spa.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Spa</a>
+      <a href="boutique.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Boutique</a>
+      <a href="prodavnica.html" aria-current="page" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#4E321B;font-weight:600">Prodavnica</a>
+      <a href="kontakt.html" onClick="{{ closeMenu }}" style="padding:14px 0;color:#2F241B">Kontakt</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main>
+
+<section id="prodavnica" data-screen-label="01 Prodavnica" style="padding:clamp(48px,6vw,88px) 24px clamp(40px,5vw,64px)">
+  <div style="max-width:1100px;margin:0 auto">
+    <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;color:#2F241B;text-wrap:balance;font-size:clamp(44px,6vw,80px)">Prodavnica</h1>
+    <p style="max-width:46ch;font-size:19px;line-height:1.6;color:#4A3B2D;margin-top:20px">Hrana, poslastice, nega i oprema koju držimo u salonu. Izaberite šta vam treba, pošaljite nam poruku i dogovorimo kako da stigne do vas.</p>
+    <div style="display:grid;grid-template-columns:{{ stepCols }};gap:0 32px;margin-top:clamp(36px,4vw,56px)">
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-top:1px solid #D8C3A5"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #4E321B;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#4E321B">1</span><div><h3 style="font-size:17px;font-weight:600">Izaberete proizvod</h3><p style="color:#5A4A3B;font-size:15px;margin-top:2px">Pretražite ponudu ili izaberite grupu.</p></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-top:1px solid #D8C3A5"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #4E321B;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#4E321B">2</span><div><h3 style="font-size:17px;font-weight:600">Kliknete Poruči</h3><p style="color:#5A4A3B;font-size:15px;margin-top:2px">Otvara se poruka sa već upisanim nazivom proizvoda.</p></div></div>
+      <div style="display:flex;gap:16px;align-items:flex-start;padding:20px 0;border-top:1px solid #D8C3A5"><span style="flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #4E321B;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;color:#4E321B">3</span><div><h3 style="font-size:17px;font-weight:600">Preuzmete ili čekate paket</h3><p style="color:#5A4A3B;font-size:15px;margin-top:2px">Svratite u salon ili dogovorimo slanje na vašu adresu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="ponuda" data-screen-label="02 Ponuda" style="padding:0 24px clamp(80px,11vw,136px)">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="position:sticky;top:{{ barTop }};z-index:20;background:#FFF8F2;padding:16px 0;border-bottom:1px solid #E9DCC8">
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+        <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;max-width:100%">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="9">
+            <button onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="flex:none;cursor:pointer;padding:10px 16px;border-radius:999px;border:1px solid {{ c.border }};background:{{ c.bg }};color:{{ c.fg }};font-size:14px;font-weight:600;white-space:nowrap">{{ c.label }} <span style="opacity:.6;font-weight:500">{{ c.count }}</span></button>
+          </sc-for>
+        </div>
+        <label style="display:flex;align-items:center;gap:10px;border:1px solid #D8C3A5;border-radius:999px;padding:0 16px;background:#FFFFFF;width:{{ searchW }}">
+          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;fill:none;stroke:#6B5A49;stroke-width:2;stroke-linecap:round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Pretraga proizvoda</span>
+          <input type="search" value="{{ q }}" onChange="{{ onSearch }}" placeholder="Pretraži, npr. Brit, šampon, povodac" style="border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:#2F241B;padding:12px 0;width:100%">
+        </label>
+      </div>
+    </div>
+    <p style="font-size:14px;color:#6B5A49;margin-top:20px">{{ countLabel }}</p>
+    <div style="display:grid;grid-template-columns:{{ gridCols }};gap:24px 20px;margin-top:20px">
+      <sc-for list="{{ shown }}" as="p" hint-placeholder-count="8">
+        <article style="display:flex;flex-direction:column;background:#FFF8F2;border:1px solid #E2D3BD;border-radius:20px;overflow:hidden">
+          <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio:1/1;overflow:hidden;background:#EFE5D5"><img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block"></div></sc-if>
+          <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:1/1;background:{{ p.tile }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em;color:#4E321B">{{ p.brand }}</span><span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B5A49">{{ p.size }}</span></div></sc-if>
+          <div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1">
+            <span style="font-size:13px;color:#6B5A49">{{ p.catLabel }}</span>
+            <h3 style="font-size:16px;font-weight:600;line-height:1.35">{{ p.name }}</h3>
+            <span style="font-size:14px;color:#6B5A49">{{ p.size }}</span>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px">
+              <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#4E321B;white-space:nowrap">{{ p.priceLabel }}</span>
+              <a href="{{ p.order }}" target="_blank" rel="noopener" data-order-link="true" style="background:#4E321B;color:#FFF8F2;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.05em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">PORUČI</a>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:48px 0;text-align:center;color:#5A4A3B"><p>Nismo našli taj proizvod. Probajte drugu reč ili nam pišite, možda ga imamo na lageru.</p></div>
+    </sc-if>
+    <p style="font-size:14px;color:#6B5A49;margin-top:40px;max-width:70ch">Cene su u dinarima. Stanje na lageru proveravamo kad nam se javite, pa vam odmah kažemo da li proizvod čeka u salonu.</p>
+  </div>
+</section>
+
+<section id="pomoc" data-screen-label="03 Pomoć pri izboru" style="padding:clamp(80px,11vw,136px) 24px;background:#4E321B;color:#FFF8F2">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:15ch;text-wrap:balance;color:#FFF8F2">Ne znate šta da izaberete?</h2>
+      <p style="max-width:50ch;margin-top:24px;font-size:19px;color:#F7EFDF">Napišite nam rasu, uzrast i šta vaš pas voli. Predložićemo hranu ili opremu koja mu odgovara.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+      <a href="{{ waAsk }}" target="_blank" rel="noopener" style="background:#FFF8F2;color:#4E321B;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF;color:#2F241B">PIŠITE NAM</a>
+      <p style="font-size:15px;color:#D8C3A5">Ili nas pozovite: <a href="tel:+381653943643" style="color:#FFF8F2;border-bottom:1px solid #7A5C40" style-hover="color:#FFF8F2;border-color:#FFF8F2">065 394 3643</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:#F7EFDF;padding:clamp(72px,9vw,112px) 24px 40px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:{{ footerCols }};gap:48px 40px">
+      <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:84px;width:auto;display:block">
+        <p style="font-size:15px;color:#5A4A3B;max-width:28ch">Grooming salon i boutique za pse i ljude koji ih vole.</p>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Stranice</p>
+        <nav style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px;font-weight:500">
+          <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+          <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+          <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+          <a href="prodavnica.html" style="color:#4E321B;font-weight:600">Prodavnica</a>
+          <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Kontakt</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px">
+          <a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a>
+          <a href="tel:+381653943643" style="color:#2F241B" style-hover="color:#4E321B">065 394 3643</a>
+          <a href="mailto:sapa.pets.rs@gmail.com" style="color:#2F241B" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a>
+          <a href="{{ mapHref }}" target="_blank" rel="noopener" style="color:#2F241B" style-hover="color:#4E321B">Venac vojvode Živojina Mišića 35</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
+      <span>© 2026 ŠAPA. Sva prava zadržana.</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="padding:4px 10px;border:1px solid #4E321B;border-radius:6px;color:#4E321B;font-weight:600;font-size:13px">SR</span>
+        <span style="padding:4px 10px;border:1px solid #D8C3A5;border-radius:6px;color:#8A7660;font-size:13px;white-space:nowrap">EN uskoro</span>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}"><div style="height:76px"></div></sc-if>
+</footer>
+
+<sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFF8F2;border-top:1px solid #E9DCC8;padding:12px 16px">
+    <a href="{{ bookingHref }}" data-booking-link="true" style="display:flex;justify-content:center;align-items:center;min-height:52px;background:#4E321B;color:#FFF8F2;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap">ZAKAŽI TERMIN</a>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Rezervacija&quot;},&quot;instagramUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Kontakt&quot;},&quot;orderPhone&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prodavnica&quot;},&quot;stickyMobileCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mobilni&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, menu: false, cat: 'sve', q: '' };
+
+  // PROIZVODI: naziv, brend, grupa, pakovanje, cena u dinarima i slika (assets/foto/...). Prazna slika = kartica sa imenom brenda.
+  products = [{"id": 28, "name": "Brit Premium by Nature Junior", "brand": "Brit", "cat": "hrana", "size": "15 kg", "price": 4990, "img": "assets/foto/p-28.jpg"}, {"id": 29, "name": "Brit Premium by Nature Sensitive jagnjetina", "brand": "Brit", "cat": "hrana", "size": "15 kg", "price": 6090, "img": "assets/foto/p-29.jpg"}, {"id": 30, "name": "Brit Fresh piletina i krompir", "brand": "Brit", "cat": "hrana", "size": "2,5 kg", "price": 1390, "img": "assets/foto/p-30.jpg"}, {"id": 31, "name": "Brit Fresh piletina, za štence", "brand": "Brit", "cat": "hrana", "size": "2,5 kg", "price": 1450, "img": "assets/foto/p-31.jpg"}, {"id": 32, "name": "Brit Fresh patka", "brand": "Brit", "cat": "hrana", "size": "2,5 kg", "price": 1410, "img": "assets/foto/p-32.jpg"}, {"id": 33, "name": "Brit Fresh ćuretina i grašak, light", "brand": "Brit", "cat": "hrana", "size": "2,5 kg", "price": 1340, "img": "assets/foto/p-33.jpg"}, {"id": 34, "name": "Brit Fresh govedina i bundeva, konzerva", "brand": "Brit", "cat": "hrana", "size": "400 g", "price": 315, "img": "assets/foto/p-34.jpg"}, {"id": 35, "name": "Brit Fresh patka i proso, konzerva", "brand": "Brit", "cat": "hrana", "size": "400 g", "price": 315, "img": "assets/foto/p-35.jpg"}, {"id": 36, "name": "Brit Fresh ćuretina i grašak, konzerva", "brand": "Brit", "cat": "hrana", "size": "400 g", "price": 315, "img": "assets/foto/p-36.jpg"}, {"id": 37, "name": "Brit Premium govedina i burag, konzerva", "brand": "Brit", "cat": "hrana", "size": "400 g", "price": 210, "img": "assets/foto/p-37.jpg"}, {"id": 38, "name": "Brit Premium pileća srca, konzerva", "brand": "Brit", "cat": "hrana", "size": "400 g", "price": 210, "img": "assets/foto/p-38.jpg"}, {"id": 39, "name": "Brit Premium jagnjetina, konzerva", "brand": "Brit", "cat": "hrana", "size": "400 g", "price": 210, "img": "assets/foto/p-39.jpg"}, {"id": 42, "name": "Brit Premium govedina i burag, konzerva", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 350, "img": "assets/foto/p-37.jpg"}, {"id": 43, "name": "Brit Premium riba i koža, konzerva", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 350, "img": "assets/foto/p-43.jpg"}, {"id": 44, "name": "Brit Premium svinjski dušnik, konzerva", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 350, "img": "assets/foto/p-44.jpg"}, {"id": 45, "name": "Brit Premium ćureća džigerica, konzerva", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 350, "img": "assets/foto/p-45.jpg"}, {"id": 46, "name": "Brit kobasica piletina i divljač", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 325, "img": "assets/foto/p-46.jpg"}, {"id": 47, "name": "Brit kobasica piletina i jagnjetina", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 325, "img": "assets/foto/p-47.jpg"}, {"id": 48, "name": "Brit kobasica piletina", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 325, "img": "assets/foto/p-48.jpg"}, {"id": 49, "name": "Brit kobasica ćuretina", "brand": "Brit", "cat": "hrana", "size": "800 g", "price": 325, "img": "assets/foto/p-49.jpg"}, {"id": 50, "name": "Brit Premium fileti govedina i šargarepa", "brand": "Brit", "cat": "hrana", "size": "85 g", "price": 85, "img": "assets/foto/p-50.jpg"}, {"id": 51, "name": "Brit Premium fileti piletina i grašak", "brand": "Brit", "cat": "hrana", "size": "85 g", "price": 85, "img": ""}, {"id": 52, "name": "Brit Premium fileti jagnjetina i grašak", "brand": "Brit", "cat": "hrana", "size": "85 g", "price": 85, "img": ""}, {"id": 115, "name": "Monge BWild jelen", "brand": "Monge", "cat": "hrana", "size": "2,5 kg", "price": 2450, "img": ""}, {"id": 116, "name": "Monge BWild jagnjetina", "brand": "Monge", "cat": "hrana", "size": "400 g", "price": 259, "img": ""}, {"id": 117, "name": "Monge BWild losos", "brand": "Monge", "cat": "hrana", "size": "400 g", "price": 259, "img": ""}, {"id": 118, "name": "Monge BWild Mini Adult patka", "brand": "Monge", "cat": "hrana", "size": "400 g", "price": 259, "img": ""}, {"id": 119, "name": "Monge BWild patka", "brand": "Monge", "cat": "hrana", "size": "400 g", "price": 259, "img": ""}, {"id": 120, "name": "Monge Fresh pašteta ćuretina", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 119, "img": ""}, {"id": 121, "name": "Monge Fresh pašteta govedina", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 119, "img": ""}, {"id": 122, "name": "Monge Fresh pašteta jagnjetina", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 119, "img": ""}, {"id": 123, "name": "Monge Fresh pašteta losos", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 119, "img": ""}, {"id": 124, "name": "Monge Fresh pašteta patka", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 119, "img": ""}, {"id": 125, "name": "Monge Fresh pašteta piletina i povrće", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 119, "img": ""}, {"id": 126, "name": "Monge Grill u sosu, bakalar", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 109, "img": ""}, {"id": 127, "name": "Monge Grill u sosu, govedina", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 109, "img": ""}, {"id": 128, "name": "Monge Grill u sosu, jagnjetina i povrće", "brand": "Monge", "cat": "hrana", "size": "100 g", "price": 109, "img": ""}, {"id": 40, "name": "Brit Cat Creamy, džigerica", "brand": "Brit", "cat": "macke", "size": "6 x 15 g", "price": 365, "img": "assets/foto/p-40.jpg"}, {"id": 41, "name": "Brit Cat Creamy, zec", "brand": "Brit", "cat": "macke", "size": "6 x 15 g", "price": 365, "img": "assets/foto/p-41.jpg"}, {"id": 111, "name": "Softbite Mini Stars", "brand": "Softbite", "cat": "poslastice", "size": "150 g", "price": 170, "img": ""}, {"id": 112, "name": "Softbite punjeni trouglići, šunka", "brand": "Softbite", "cat": "poslastice", "size": "150 g", "price": 170, "img": ""}, {"id": 113, "name": "Softbite Star Sticks, živina", "brand": "Softbite", "cat": "poslastice", "size": "150 g", "price": 170, "img": ""}, {"id": 114, "name": "Jumbo kobasica", "brand": "Jumbo", "cat": "poslastice", "size": "30 g", "price": 100, "img": ""}, {"id": 53, "name": "AV Calcivit", "brand": "AV", "cat": "nega", "size": "100 ml", "price": 1220, "img": "assets/foto/p-53.jpg"}, {"id": 54, "name": "AV Immuno", "brand": "AV", "cat": "nega", "size": "100 ml", "price": 1220, "img": "assets/foto/p-54.jpg"}, {"id": 55, "name": "AV pasta za starije pse", "brand": "AV", "cat": "nega", "size": "15 ml", "price": 1110, "img": "assets/foto/p-55.jpg"}, {"id": 56, "name": "Biospotics ogrlica, velika", "brand": "Biospotics", "cat": "nega", "size": "", "price": 550, "img": "assets/foto/p-56.jpg"}, {"id": 57, "name": "Biospotics ogrlica, mala", "brand": "Biospotics", "cat": "nega", "size": "", "price": 550, "img": ""}, {"id": 58, "name": "Biogance Clean Puppy Eye", "brand": "Biogance", "cat": "nega", "size": "50 ml", "price": 585, "img": ""}, {"id": 59, "name": "Biogance parfem Elegance", "brand": "Biogance", "cat": "nega", "size": "50 ml", "price": 1130, "img": "assets/foto/p-59.jpg"}, {"id": 60, "name": "Biogance parfem My Puppy", "brand": "Biogance", "cat": "nega", "size": "50 ml", "price": 1130, "img": ""}, {"id": 61, "name": "Biogance parfem Pure Male", "brand": "Biogance", "cat": "nega", "size": "50 ml", "price": 1130, "img": ""}, {"id": 62, "name": "Biogance Phytoverm", "brand": "Biogance", "cat": "nega", "size": "", "price": 930, "img": "assets/foto/p-62.jpg"}, {"id": 63, "name": "Biogance Plouf losion za uši", "brand": "Biogance", "cat": "nega", "size": "100 ml", "price": 605, "img": ""}, {"id": 64, "name": "Biogance Plouf losion za oči", "brand": "Biogance", "cat": "nega", "size": "100 ml", "price": 605, "img": ""}, {"id": 65, "name": "Biogance Repairing krema", "brand": "Biogance", "cat": "nega", "size": "50 ml", "price": 915, "img": ""}, {"id": 66, "name": "Biogance šampon 2u1", "brand": "Biogance", "cat": "nega", "size": "250 ml", "price": 950, "img": "assets/foto/p-66.jpg"}, {"id": 67, "name": "Biogance šampon Flea Away", "brand": "Biogance", "cat": "nega", "size": "250 ml", "price": 950, "img": ""}, {"id": 68, "name": "Biogance šampon No Stress", "brand": "Biogance", "cat": "nega", "size": "250 ml", "price": 950, "img": ""}, {"id": 69, "name": "Biogance šampon Terrier Secret", "brand": "Biogance", "cat": "nega", "size": "250 ml", "price": 900, "img": ""}, {"id": 92, "name": "Flamingo vlažne maramice, neutral", "brand": "Flamingo", "cat": "nega", "size": "40 kom", "price": 295, "img": ""}, {"id": 93, "name": "Flamingo vlažne maramice Eye & Ear Care", "brand": "Flamingo", "cat": "nega", "size": "40 kom", "price": 295, "img": ""}, {"id": 109, "name": "Puro Olio ulje lososa Omega 4", "brand": "Puro", "cat": "nega", "size": "500 ml", "price": 1490, "img": "assets/foto/p-109.jpg"}, {"id": 110, "name": "Cokos hondroitin i glukozamin", "brand": "Cokos", "cat": "nega", "size": "100 kom", "price": 1160, "img": ""}, {"id": 70, "name": "DV zakrivljene makaze za nokte, sive", "brand": "DV", "cat": "oprema", "size": "", "price": 645, "img": ""}, {"id": 72, "name": "DV Bamboo češalj, 31 zubac", "brand": "DV", "cat": "oprema", "size": "", "price": 710, "img": ""}, {"id": 73, "name": "DV Bamboo Combo četka", "brand": "DV", "cat": "oprema", "size": "", "price": 810, "img": ""}, {"id": 74, "name": "DV Bamboo četka sa metalnim iglicama, mala", "brand": "DV", "cat": "oprema", "size": "", "price": 655, "img": ""}, {"id": 75, "name": "DV Bamboo četka sa metalnim iglicama, velika", "brand": "DV", "cat": "oprema", "size": "", "price": 730, "img": ""}, {"id": 76, "name": "DV Bamboo grablje, 16 zubaca", "brand": "DV", "cat": "oprema", "size": "", "price": 1010, "img": ""}, {"id": 71, "name": "DV ECO držač kesica, zeleni", "brand": "DV", "cat": "setnja", "size": "", "price": 350, "img": ""}, {"id": 88, "name": "Flamingo držač kesica, bež", "brand": "Flamingo", "cat": "setnja", "size": "", "price": 640, "img": ""}, {"id": 89, "name": "Flamingo držač kesica, plavi", "brand": "Flamingo", "cat": "setnja", "size": "", "price": 715, "img": ""}, {"id": 102, "name": "Maxi crne kesice", "brand": "Maxi", "cat": "setnja", "size": "10 rolni", "price": 440, "img": ""}, {"id": 96, "name": "Flamingo svetleći silikonski privezak", "brand": "Flamingo", "cat": "setnja", "size": "", "price": 655, "img": "assets/foto/p-96.jpg"}, {"id": 97, "name": "Flexi New L, traka 5 m", "brand": "Flexi", "cat": "setnja", "size": "", "price": 2210, "img": ""}, {"id": 98, "name": "Flexi New S, traka 5 m", "brand": "Flexi", "cat": "setnja", "size": "", "price": 1610, "img": ""}, {"id": 99, "name": "Flexi Style M, traka 5 m", "brand": "Flexi", "cat": "setnja", "size": "", "price": 2150, "img": ""}, {"id": 100, "name": "Flexi Style S, traka 3 m", "brand": "Flexi", "cat": "setnja", "size": "", "price": 1770, "img": ""}, {"id": 105, "name": "TR kožna ogrlica O15", "brand": "TR", "cat": "setnja", "size": "", "price": 280, "img": ""}, {"id": 106, "name": "TR kožna ogrlica O20", "brand": "TR", "cat": "setnja", "size": "", "price": 450, "img": ""}, {"id": 107, "name": "TR ogrlica OTJ 30 Lux", "brand": "TR", "cat": "setnja", "size": "", "price": 1090, "img": ""}, {"id": 108, "name": "TR kožna ogrlica Kroko, 30 mm", "brand": "TR", "cat": "setnja", "size": "", "price": 1500, "img": ""}, {"id": 87, "name": "Flamingo torba Justine, siva", "brand": "Flamingo", "cat": "setnja", "size": "", "price": 5490, "img": "assets/foto/p-87.jpg"}, {"id": 77, "name": "DV gumena dentalna loptica", "brand": "DV", "cat": "igracke", "size": "5 cm", "price": 285, "img": ""}, {"id": 79, "name": "Flamingo Puppy kapi za privikavanje šteneta", "brand": "Flamingo", "cat": "nega", "size": "10 ml", "price": 495, "img": ""}, {"id": 80, "name": "Flamingo Duck Ferdinand", "brand": "Flamingo", "cat": "igracke", "size": "36 cm", "price": 1115, "img": ""}, {"id": 81, "name": "Flamingo igračka sa perjem", "brand": "Flamingo", "cat": "igracke", "size": "", "price": 225, "img": ""}, {"id": 82, "name": "Flamingo pamučna kost, 2 čvora", "brand": "Flamingo", "cat": "igracke", "size": "", "price": 630, "img": ""}, {"id": 83, "name": "Flamingo pamučna kost, 4 čvora", "brand": "Flamingo", "cat": "igracke", "size": "", "price": 830, "img": ""}, {"id": 84, "name": "Kong Puppy S", "brand": "Kong", "cat": "igracke", "size": "", "price": 1390, "img": "assets/foto/p-84.jpg"}, {"id": 85, "name": "Kong Puppy M", "brand": "Kong", "cat": "igracke", "size": "", "price": 1900, "img": "assets/foto/p-85.jpg"}, {"id": 86, "name": "Flamingo lateks igračka", "brand": "Flamingo", "cat": "igracke", "size": "12 cm", "price": 565, "img": ""}, {"id": 90, "name": "Flamingo Loekie, 3 igračke za štence", "brand": "Flamingo", "cat": "igracke", "size": "", "price": 1080, "img": ""}, {"id": 94, "name": "Flamingo plišana igračka", "brand": "Flamingo", "cat": "igracke", "size": "19 cm", "price": 870, "img": ""}, {"id": 101, "name": "Nodi pamučno uže, 2 čvora", "brand": "Nodi", "cat": "igracke", "size": "XS, 50 g", "price": 170, "img": ""}, {"id": 78, "name": "DV Sofa krevet, denim", "brand": "DV", "cat": "lezaljke", "size": "", "price": 2590, "img": ""}, {"id": 91, "name": "Flamingo Zupo ležaljka", "brand": "Flamingo", "cat": "lezaljke", "size": "", "price": 2550, "img": ""}, {"id": 95, "name": "Flamingo krevet sa jastukom", "brand": "Flamingo", "cat": "lezaljke", "size": "", "price": 3990, "img": ""}, {"id": 103, "name": "Maxi ležaljka Ponchik", "brand": "Maxi", "cat": "lezaljke", "size": "70 cm", "price": 3490, "img": ""}, {"id": 104, "name": "Maxi ležaljka Makaron", "brand": "Maxi", "cat": "lezaljke", "size": "", "price": 2650, "img": ""}];
+
+  cats = [["sve", "Sve"], ["hrana", "Hrana za pse"], ["macke", "Hrana za mačke"], ["poslastice", "Poslastice"], ["nega", "Nega i zdravlje"], ["setnja", "Povoci i šetnja"], ["oprema", "Četke i makaze"], ["igracke", "Igračke"], ["lezaljke", "Ležaljke"]];
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+
+  renderVals() {
+    // PORUČIVANJE: dugme otvara WhatsApp poruku na broj salona sa nazivom proizvoda. Broj se menja u Tweaks (orderPhone).
+    const w = this.state.w;
+    const mobile = w < 768;
+    const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
+    const phone = ((this.props.orderPhone ?? '').trim() || '381653943643').replace(/\D/g, '');
+    const wa = text => 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text);
+    const fmt = n => n.toLocaleString('sr-RS').replace(/,/g, '.') + ' RSD';
+    const label = Object.fromEntries(this.cats);
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'dj');
+    const q = norm(this.state.q.trim());
+    const inCat = p => this.state.cat === 'sve' || p.cat === this.state.cat;
+    const hit = p => !q || norm(p.name + ' ' + p.brand + ' ' + label[p.cat]).includes(q);
+    const shown = this.products.filter(p => inCat(p) && hit(p));
+    const tiles = ['#F1E7D7', '#E9EEDF', '#F3E3D3'];
+    return {
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      igHref: ig,
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
+      desktopNav: !mobile,
+      mobileNav: mobile,
+      menuOpen: mobile && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      stickyCta: mobile && (this.props.stickyMobileCta ?? true),
+      footerCols: w < 640 ? 'minmax(0,1fr)' : w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
+      stepCols: w < 768 ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      gridCols: w < 560 ? 'repeat(2,minmax(0,1fr))' : w < 900 ? 'repeat(3,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      searchW: w < 900 ? '100%' : '320px',
+      barTop: '66px',
+      q: this.state.q,
+      onSearch: e => this.setState({ q: e.target.value }),
+      cats: this.cats.map(([id, lab]) => ({
+        label: lab,
+        count: id === 'sve' ? this.products.filter(hit).length : this.products.filter(p => p.cat === id && hit(p)).length,
+        on: this.state.cat === id,
+        bg: this.state.cat === id ? '#4E321B' : '#FFF8F2',
+        fg: this.state.cat === id ? '#FFF8F2' : '#2F241B',
+        border: this.state.cat === id ? '#4E321B' : '#D8C3A5',
+        pick: () => this.setState({ cat: id })
+      })),
+      shown: shown.map((p, i) => ({
+        ...p,
+        img: p.img || '',
+        noImg: !p.img,
+        tile: tiles[p.brand.length % 3],
+        catLabel: label[p.cat],
+        priceLabel: fmt(p.price),
+        order: wa('Zdravo, zanima me ' + p.name + (p.size ? ' (' + p.size + ')' : '') + ', ' + fmt(p.price) + '. Da li je na stanju?')
+      })),
+      countLabel: (shown.length % 10 === 1 && shown.length % 100 !== 11) ? shown.length + ' proizvod' : shown.length + ' proizvoda',
+      empty: shown.length === 0,
+      waAsk: wa('Zdravo, treba mi savet oko izbora proizvoda za mog psa.')
+    };
+  }
+}
+</script>
+</body>
+</html>

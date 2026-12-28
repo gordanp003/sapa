@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/react.production.min.js"></script>
+<script src="assets/js/react-dom.production.min.js"></script>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ŠAPA Boutique - proizvodi za pse u salonu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:#4E321B;text-decoration:none}
+a:hover{color:#2F241B}
+button{font-family:inherit}
+/* pokreti */
+a,button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+[data-booking-link]:hover,[data-instagram-link][style*="padding"]:hover{transform:translateY(-2px)}
+main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+main article:hover img,main a:hover img,main [data-zoom]:hover img{transform:scale(1.04)}
+@keyframes sapaRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sapaFade{from{opacity:0}to{opacity:1}}
+main > section:first-child h1{animation:sapaRise .9s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child h1 ~ p,main > section:first-child h1 + div,main > section:first-child div:has(> h1) + div{animation:sapaRise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child img{animation:sapaFade 1.2s .25s ease both}
+[data-faq]{animation:sapaRise .45s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  main > section:not(:first-child) h2,main > section:not(:first-child) h2 + p,main article,main ol > li,main [data-reveal]{animation:sapaRise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
+}
+/* dodatni pokreti */
+@keyframes sapaLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+header nav a{position:relative}
+header nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#9CAF88;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+header nav a:not([aria-current]):hover::after{transform:scaleX(1)}
+main article[style*="border"]{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+main article[style*="border"]:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(78,50,27,.45)}
+main a[href^="#"] span[aria-hidden="true"],main a span[aria-hidden="true"]{display:inline-block;transition:transform .3s ease}
+main a:hover span[aria-hidden="true"]{transform:translateX(4px)}
+main a[href^="#"]:hover span[aria-hidden="true"]{transform:translateY(3px)}
+button[aria-expanded] > span:last-child{transition:transform .3s ease,background-color .3s ease,color .3s ease}
+button[aria-expanded="true"] > span:last-child{transform:rotate(180deg);background:#4E321B;color:#FFF8F2}
+@supports (animation-timeline: view()){
+  main div[style*="overflow:hidden"]:has(> img){animation:sapaClip linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  header > div{animation:sapaHead linear both;animation-timeline:scroll(root);animation-range:0 140px}
+}
+@keyframes sapaClip{from{clip-path:inset(8% 6% 8% 6% round 24px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes sapaHead{from{padding-top:16px;padding-bottom:16px}to{padding-top:10px;padding-bottom:10px}}
+main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:#FFF8F2;border-bottom:1px solid #E9DCC8">
+  <div style="max-width:1148px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="index.html" aria-label="ŠAPA početna" style="display:flex;align-items:center">
+      <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:46px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktopNav }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500">
+        <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+        <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+        <a href="boutique.html" aria-current="page" style="color:#4E321B;font-weight:600;border-bottom:2px solid #9CAF88;padding-bottom:2px">ŠAPA Boutique</a>
+        <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+        <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+      </nav>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </sc-if>
+    <sc-if value="{{ mobileNav }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Meni" style="width:48px;height:48px;border:1px solid #D8C3A5;border-radius:8px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="border-top:1px solid #E9DCC8;padding:8px 24px 20px;display:flex;flex-direction:column;font-size:18px;font-weight:500">
+      <a href="index.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Početna</a>
+      <a href="spa.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Spa</a>
+      <a href="boutique.html" aria-current="page" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#4E321B;font-weight:600">ŠAPA Boutique</a>
+      <a href="prodavnica.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Prodavnica</a>
+      <a href="kontakt.html" onClick="{{ closeMenu }}" style="padding:14px 0;color:#2F241B">Kontakt</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main>
+
+<section id="boutique" data-screen-label="01 Boutique" style="padding:clamp(24px,3vw,40px) clamp(12px,2vw,24px) clamp(72px,9vw,120px)">
+  <div style="max-width:1240px;margin:0 auto;position:relative">
+    <div style="aspect-ratio:{{ bannerRatio }};border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/boutique-enterijer-siroka.jpg" alt="Police ŠAPA Boutique-a sa hranom i opremom, i sto za kafu" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></div>
+    <div style="position:{{ bPos }};left:{{ bInset }};bottom:{{ bInset }};max-width:{{ bMax }};margin:{{ bMargin }};background:#FFF8F2;border-radius:22px;padding:clamp(28px,3.5vw,44px);box-shadow:0 24px 60px -36px rgba(47,36,27,.45)">
+      <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;color:#2F241B;text-wrap:balance;font-size:clamp(40px,5vw,64px);letter-spacing:-.03em">ŠAPA <span style="color:#4E321B;font-weight:700">Boutique</span></h1>
+      <p style="max-width:42ch;font-size:18px;line-height:1.6;color:#4A3B2D;margin-top:20px;text-wrap:pretty">Mali kutak u salonu sa stvarima koje volimo da vidimo na psima i oko njih. Povoci, ogrlice, igračke, činije, mašne i proizvodi za negu, sve na dohvat ruke dok čekate svog ljubimca.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
+        <a href="#dolazak" style="background:#4E321B;color:#FFF8F2;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">POSETI ŠAPA BOUTIQUE</a>
+        <a href="prodavnica.html" style="border:1px solid #4E321B;color:#4E321B;padding:17px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF">CENE I PORUČIVANJE</a>
+      </div>
+      <p style="font-size:14px;color:#6B5A49;margin-top:14px">Cene svih proizvoda su u <a href="prodavnica.html" style="color:#4E321B;font-weight:600;border-bottom:1px solid #4E321B">Prodavnici</a>. Poručite porukom ili svratite.</p>
+    </div>
+  </div>
+</section>
+
+<section id="u-salonu" data-screen-label="02 U salonu" style="padding:clamp(80px,11vw,136px) 24px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px">
+      <div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:16ch;text-wrap:balance">Pas je na tretmanu, a vi imate vremena</h2>
+      </div>
+      <p style="max-width:44ch;color:#5A4A3B">Dok se vaš pas kupa ili šiša, Boutique je na par koraka od mesta gde pijete kafu. Razgledate polako, bez žurbe.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ threeCols }};gap:0 32px;margin-top:56px">
+      <div style="padding:28px 0;border-top:1px solid #D8C3A5;display:flex;flex-direction:column;gap:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        <h3 style="font-size:19px;font-weight:600">Pogledate uživo</h3>
+        <p style="color:#5A4A3B">Boju, veličinu i izgled vidite odmah, bez nagađanja sa fotografije.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid #D8C3A5;display:flex;flex-direction:column;gap:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M11 10.5V4.5a1.5 1.5 0 0 1 3 0V11"></path><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7c0 4-2.5 7-6 7-2.5 0-4-1.2-5.2-3L4 14a1.5 1.5 0 0 1 2.4-1.8L8 14"></path></svg>
+        <h3 style="font-size:19px;font-weight:600">Uzmete u ruke</h3>
+        <p style="color:#5A4A3B">Opipate povodac, odmerite činiju, stisnete igračku. Tako se lakše odlučite.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid #D8C3A5;display:flex;flex-direction:column;gap:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>
+        <h3 style="font-size:19px;font-weight:600">Kupite na licu mesta</h3>
+        <p style="color:#5A4A3B">Sve što vam se dopadne, nosite kući isti dan, zajedno sa sređenim psom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="kategorije" data-screen-label="03 Kategorije" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Pet kategorija</h2>
+    <p style="max-width:52ch;color:#5A4A3B;margin-top:16px">Sve je izloženo u salonu. Ogrlicu probate na psu, igračku stisnete, činiju odmerite u ruci, pa tek onda odlučite.</p>
+    <div style="display:grid;grid-template-columns:{{ catCols }};gap:32px 28px;margin-top:56px">
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
+        <article style="grid-column:{{ c.span }};display:flex;flex-direction:column;gap:16px">
+          <div style="aspect-ratio:{{ c.ratio }};border-radius:22px;overflow:hidden;background:#EFE5D5"><img src="{{ c.img }}" alt="{{ c.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};display:block"></div>
+          <div style="display:flex;gap:16px;align-items:baseline;padding-top:4px">
+            <span style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88;flex:none">{{ c.num }}</span>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,28px);line-height:1.15">{{ c.name }}</h3>
+              <p style="color:#5A4A3B;margin-top:6px;max-width:48ch">{{ c.text }}</p>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="hrana" data-screen-label="04 Hrana" style="padding:clamp(80px,11vw,136px) 24px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px">
+      <div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:16ch;text-wrap:balance">Hrana prema uzrastu i potrebama psa</h2>
+      </div>
+      <p style="max-width:44ch;color:#5A4A3B">Hranu slažemo u pet grupa. Niste sigurni šta odgovara vašem psu? Pitajte nas dok ste u salonu, a cene svih pakovanja su u <a href="prodavnica.html" style="color:#4E321B;font-weight:600;border-bottom:1px solid #4E321B">Prodavnici</a>.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:24px;margin-top:56px">
+      <sc-for list="{{ foods }}" as="f" hint-placeholder-count="5">
+        <article style="display:flex;flex-direction:column;gap:14px">
+          <div style="aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#EFE5D5"><img src="{{ f.img }}" alt="{{ f.alt }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+          <div>
+            <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:24px;line-height:1.15">{{ f.name }}</h3>
+            <p style="color:#5A4A3B;margin-top:4px;font-size:16px">{{ f.text }}</p>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+    <div style="margin-top:clamp(56px,7vw,80px);border-top:1px solid #D8C3A5">
+      <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin-top:32px">Brendovi koje biramo</h3>
+      <div style="display:grid;grid-template-columns:{{ splitCols }};gap:32px 40px;margin-top:24px">
+        <sc-for list="{{ brands }}" as="br" hint-placeholder-count="2">
+          <article style="display:flex;gap:24px;align-items:flex-start">
+            <div style="flex:none;width:clamp(110px,14vw,150px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#EFE5D5"><img src="{{ br.img }}" alt="{{ br.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+            <div>
+              <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:26px;line-height:1.1">{{ br.name }}</h3>
+              <p style="margin-top:10px;color:#5A4A3B;font-size:16px;max-width:46ch">{{ br.note }}</p>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="odabir" data-screen-label="05 Kako biramo" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:40px clamp(40px,6vw,80px)">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Biramo ono što bismo i sami kupili</h2>
+      <p style="max-width:40ch;margin-top:20px;color:#5A4A3B">Polica ne mora da bude puna. Radije imamo manje stvari, ali takve da ih rado preporučimo.</p>
+    </div>
+    <div style="border-top:1px solid #D8C3A5">
+      <div style="display:flex;gap:20px;padding:26px 0;border-bottom:1px solid #D8C3A5">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88;padding-top:4px;flex:none">01</span>
+        <div><h3 style="font-size:20px;font-weight:600">Praktično za svaki dan</h3><p style="color:#5A4A3B;margin-top:6px">Stvari koje se lako koriste u šetnji, za obrokom i kod kuće.</p></div>
+      </div>
+      <div style="display:flex;gap:20px;padding:26px 0;border-bottom:1px solid #D8C3A5">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88;padding-top:4px;flex:none">02</span>
+        <div><h3 style="font-size:20px;font-weight:600">Lepo na psu i u stanu</h3><p style="color:#5A4A3B;margin-top:6px">Činija stoji u kuhinji, povodac visi kod vrata. Volimo da i to lepo izgleda.</p></div>
+      </div>
+      <div style="display:flex;gap:20px;padding:26px 0;border-bottom:1px solid #D8C3A5">
+        <span style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88;padding-top:4px;flex:none">03</span>
+        <div><h3 style="font-size:20px;font-weight:600">Uz savet, ako vam treba</h3><p style="color:#5A4A3B;margin-top:6px">Niste sigurni koja veličina ogrlice ili koja četka odgovara vašem psu? Pitajte nas dok ste u salonu.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iskustvo" data-screen-label="06 Iskustvo" style="padding:clamp(80px,11vw,136px) 24px;background:#C7D2B6">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;text-wrap:balance">Kafa, tretman i polica na par koraka</h2>
+    <div style="margin-top:48px;aspect-ratio:16/7;min-height:260px;border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/boutique-iskustvo.jpg" alt="Boutique i kutak za kafu u ŠAPI" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></div>
+    <div style="display:grid;grid-template-columns:{{ threeCols }};gap:0 32px;margin-top:40px">
+      <a href="spa.html" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #2F241B;color:#2F241B" style-hover="color:#4E321B">
+        <h3 style="font-size:19px;font-weight:600">ŠAPA Spa →</h3>
+        <p>Pas ide na kupanje, šišanje ili trimovanje. Vi za to vreme razgledate Boutique.</p>
+      </a>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #2F241B">
+        <h3 style="font-size:19px;font-weight:600">Kafa dok čekate</h3>
+        <p>Sednete, popijete kafu, pa onda polako pogledate police.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #2F241B">
+        <h3 style="font-size:19px;font-weight:600">Svaki dan 08:00–20:00</h3>
+        <p>Svratite kad vam odgovara, sa psom ili bez njega.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dolazak" data-screen-label="07 Dolazak" style="padding:clamp(80px,11vw,136px) 24px;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:40px clamp(40px,6vw,80px);align-items:start">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Venac vojvode Živojina Mišića 35</h2>
+      <a href="{{ mapHref }}" target="_blank" rel="noopener" style="display:inline-flex;margin-top:28px;background:#4E321B;color:#FFF8F2;padding:16px 26px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">OTVORI U GOOGLE MAPAMA</a>
+      <div style="margin-top:40px;border-top:1px solid #D8C3A5">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Telefon</span><a href="tel:+381653943643" style="font-weight:500;color:#2F241B" style-hover="color:#4E321B">065 394 3643</a></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Email</span><a href="mailto:sapa.pets.rs@gmail.com" style="font-weight:500;color:#2F241B;word-break:break-all" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Instagram</span><a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="font-weight:500;color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Radno vreme</span><span style="font-weight:500;color:#2F241B">Svaki dan 08:00–20:00</span></div>
+      </div>
+    </div>
+    <a href="{{ mapHref }}" target="_blank" rel="noopener" aria-label="Otvori lokaciju u Google mapama" style="display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;border-radius:28px;border:1px solid #D8C3A5;background:#F7EFDF;padding:24px;color:#4E321B" style-hover="background:#F1E7D7">
+      <span style="font:500 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;align-self:flex-start;background:#FFF8F2;padding:7px 10px;border-radius:6px">MAPA: UGRADITI GOOGLE MAPU</span>
+      <svg width="56" height="56" viewBox="0 0 24 24" style="align-self:center;fill:none;stroke:#4E321B;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+      <span style="font-weight:600">Pogledajte kako da stignete →</span>
+    </a>
+  </div>
+</section>
+
+<section id="svratite" data-screen-label="08 Svratite" style="padding:clamp(80px,11vw,136px) 24px;background:#4E321B;color:#FFF8F2">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:14ch;text-wrap:balance;color:#FFF8F2">Svratite da pogledate police</h2>
+      <p style="max-width:50ch;margin-top:24px;font-size:19px;color:#F7EFDF">Možete doći samo zbog Boutique-a, a možete i uz termin za psa. Kafa vas čeka u oba slučaja.</p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <a href="{{ mapHref }}" target="_blank" rel="noopener" style="background:#FFF8F2;color:#4E321B;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF;color:#2F241B">SVRATITE U ŠAPU</a>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="border:1px solid #D8C3A5;color:#FFF8F2;padding:17px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#5C3E25;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:#F7EFDF;padding:clamp(72px,9vw,112px) 24px 40px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:{{ footerCols }};gap:48px 40px">
+      <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:84px;width:auto;display:block">
+        <p style="font-size:15px;color:#5A4A3B;max-width:28ch">Grooming salon i boutique za pse i ljude koji ih vole.</p>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Stranice</p>
+        <nav style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px;font-weight:500">
+          <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+          <a href="spa.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Spa</a>
+          <a href="boutique.html" style="color:#4E321B;font-weight:600">ŠAPA Boutique</a>
+          <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+          <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Kontakt</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px">
+          <a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a>
+          <a href="tel:+381653943643" style="color:#2F241B" style-hover="color:#4E321B">065 394 3643</a>
+          <a href="mailto:sapa.pets.rs@gmail.com" style="color:#2F241B" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a>
+          <a href="{{ mapHref }}" target="_blank" rel="noopener" style="color:#2F241B" style-hover="color:#4E321B">Venac vojvode Živojina Mišića 35</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
+      <span>© 2026 ŠAPA. Sva prava zadržana.</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="padding:4px 10px;border:1px solid #4E321B;border-radius:6px;color:#4E321B;font-weight:600;font-size:13px">SR</span>
+        <span style="padding:4px 10px;border:1px solid #D8C3A5;border-radius:6px;color:#8A7660;font-size:13px;white-space:nowrap">EN uskoro</span>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}"><div style="height:76px"></div></sc-if>
+</footer>
+
+<sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFF8F2;border-top:1px solid #E9DCC8;padding:12px 16px">
+    <a href="{{ bookingHref }}" data-booking-link="true" style="display:flex;justify-content:center;align-items:center;min-height:52px;background:#4E321B;color:#FFF8F2;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap">ZAKAŽI TERMIN</a>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Rezervacija&quot;},&quot;instagramUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Kontakt&quot;},&quot;stickyMobileCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mobilni&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, menu: false };
+
+  categories = [
+    { name: 'Povoci i ogrlice', text: 'Za svakodnevne šetnje, od jutarnjeg kruga oko zgrade do dužeg vikend izlaska. Ogrlicu je najlakše izabrati kada je vidite na svom psu.', photo: 'FOTOGRAFIJA: POVOCI I OGRLICE', img: 'assets/foto/kat-povoci-ogrlice.jpg', pos: 'center 40%' },
+    { name: 'Igračke', text: 'Za grickanje, bacanje, vuču i duga popodneva kod kuće.', photo: 'FOTOGRAFIJA: IGRAČKE', img: 'assets/foto/kat-igracke.jpg', pos: 'center 45%' },
+    { name: 'Činije', text: 'Za hranu i vodu. Stoje u kuhinji svaki dan, pa volimo da budu i praktične i lepe.', photo: 'FOTOGRAFIJA: ČINIJE', img: 'assets/foto/kat-cinije.jpg', pos: 'center 40%' },
+    { name: 'Mašne i aksesoari', text: 'Mali detalji za pse koji vole da izgledaju sređeno, posebno posle tretmana.', photo: 'FOTOGRAFIJA: MAŠNE I AKSESOARI', img: 'assets/foto/kat-masne.jpg', pos: 'center' },
+    { name: 'Proizvodi za negu', text: 'Za održavanje dlake i higijene kod kuće, između dva dolaska u ŠAPA Spa.', photo: 'FOTOGRAFIJA: PROIZVODI ZA NEGU', img: 'assets/foto/kat-nega.jpg', pos: 'center 40%' }
+  ];
+
+  foods = [
+    { name: 'Puppy', text: 'Za štence u rastu.', img: 'assets/foto/hrana-puppy.jpg', alt: 'Hrana i oprema za štence' },
+    { name: 'Active', text: 'Za pse koji puno trče i troše energiju.', img: 'assets/foto/hrana-active.jpg', alt: 'Hrana za aktivne pse' },
+    { name: 'Sensitive', text: 'Za pse osetljivog stomaka ili kože.', img: 'assets/foto/hrana-sensitive.jpg', alt: 'Hrana za osetljive pse' },
+    { name: 'Adult', text: 'Za odrasle pse, za svaki dan.', img: 'assets/foto/hrana-adult.jpg', alt: 'Hrana za odrasle pse' },
+    { name: 'Seniori', text: 'Za starije pse.', img: 'assets/foto/hrana-seniori.jpg', alt: 'Hrana za starije pse' }
+  ];
+
+  brands = [
+    { name: 'Brit', img: 'assets/foto/brend-brit.jpg', note: 'Brit pravi češka kompanija iz Praga. Na policama najviše držimo liniju Brit Fresh, sa svežim mesom, heljdom i prosom, uz dodatak bilja, voća i povrća. Biramo je jer ima hranu za svaki uzrast i potrebu, od štenaca do starijih pasa, pa lako nađemo pravu za vašeg psa.' },
+    { name: 'Monge', img: 'assets/foto/brend-monge.jpg', note: 'Monge je italijanska porodična firma koja hranu za ljubimce pravi od 1963. godine, u Pijemontu. Kod nas ćete naći i njihovu liniju BWild, sa manje žitarica. Dobar je izbor kad psu želite da promenite ukus, a da ostanete kod proizvođača sa dugim iskustvom.' }
+  ];
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+
+  renderVals() {
+    // REZERVACIJA: ZAKAŽI TERMIN vodi na formu na početnoj (index.html#rezervacija), ili na bookingUrl iz Tweaks.
+    const w = this.state.w;
+    const mobile = w < 768;
+    const desk = w >= 960;
+    const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
+    return {
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      igHref: ig,
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
+      desktopNav: !mobile,
+      mobileNav: mobile,
+      menuOpen: mobile && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      stickyCta: mobile && (this.props.stickyMobileCta ?? true),
+      bannerRatio: w < 900 ? '4/3.4' : '16/8',
+      bPos: w < 900 ? 'relative' : 'absolute',
+      bInset: w < 900 ? 'auto' : 'clamp(24px,3vw,40px)',
+      bMax: w < 900 ? 'none' : '540px',
+      bMargin: w < 900 ? '-48px 12px 0' : '0',
+      heroCols: w < 900 ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)',
+      threeCols: mobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      splitCols: w < 900 ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1fr)',
+      catCols: desk ? 'repeat(6,minmax(0,1fr))' : mobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      footerCols: w < 640 ? 'minmax(0,1fr)' : w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
+      foods: this.foods,
+      brands: this.brands,
+      categories: this.categories.map((c, i) => ({
+        ...c,
+        num: '0' + (i + 1),
+        span: desk ? (i < 2 ? 'span 3' : 'span 2') : (!mobile && i === 4 ? 'span 2' : 'auto'),
+        ratio: desk ? (i < 2 ? '4/3' : '4/4.4') : (!mobile && i === 4 ? '16/7' : '4/3.4')
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

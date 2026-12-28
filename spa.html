@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="assets/js/react.production.min.js"></script>
+<script src="assets/js/react-dom.production.min.js"></script>
+<script src="assets/js/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>ŠAPA Spa - usluge i cenovnik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+h1,h2,h3,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:#4E321B;text-decoration:none}
+a:hover{color:#2F241B}
+button{font-family:inherit}
+/* pokreti */
+a,button{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+[data-booking-link]:hover,[data-instagram-link][style*="padding"]:hover{transform:translateY(-2px)}
+main img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+main article:hover img,main a:hover img,main [data-zoom]:hover img{transform:scale(1.04)}
+@keyframes sapaRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sapaFade{from{opacity:0}to{opacity:1}}
+main > section:first-child h1{animation:sapaRise .9s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child h1 ~ p,main > section:first-child h1 + div,main > section:first-child div:has(> h1) + div{animation:sapaRise .9s .15s cubic-bezier(.2,.7,.2,1) both}
+main > section:first-child img{animation:sapaFade 1.2s .25s ease both}
+[data-faq]{animation:sapaRise .45s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){
+  main > section:not(:first-child) h2,main > section:not(:first-child) h2 + p,main article,main ol > li,main [data-reveal]{animation:sapaRise linear both;animation-timeline:view();animation-range:entry 5% cover 22%}
+}
+/* dodatni pokreti */
+@keyframes sapaLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+header nav a{position:relative}
+header nav a:not([aria-current])::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:#9CAF88;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+header nav a:not([aria-current]):hover::after{transform:scaleX(1)}
+main article[style*="border"]{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+main article[style*="border"]:hover{transform:translateY(-4px);box-shadow:0 18px 40px -28px rgba(78,50,27,.45)}
+main a[href^="#"] span[aria-hidden="true"],main a span[aria-hidden="true"]{display:inline-block;transition:transform .3s ease}
+main a:hover span[aria-hidden="true"]{transform:translateX(4px)}
+main a[href^="#"]:hover span[aria-hidden="true"]{transform:translateY(3px)}
+button[aria-expanded] > span:last-child{transition:transform .3s ease,background-color .3s ease,color .3s ease}
+button[aria-expanded="true"] > span:last-child{transform:rotate(180deg);background:#4E321B;color:#FFF8F2}
+@supports (animation-timeline: view()){
+  main div[style*="overflow:hidden"]:has(> img){animation:sapaClip linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+  header > div{animation:sapaHead linear both;animation-timeline:scroll(root);animation-range:0 140px}
+}
+@keyframes sapaClip{from{clip-path:inset(8% 6% 8% 6% round 24px);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes sapaHead{from{padding-top:16px;padding-bottom:16px}to{padding-top:10px;padding-bottom:10px}}
+main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</helmet>
+
+<header style="position:sticky;top:0;z-index:50;background:#FFF8F2;border-bottom:1px solid #E9DCC8">
+  <div style="max-width:1148px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:32px">
+    <a href="index.html" aria-label="ŠAPA početna" style="display:flex;align-items:center">
+      <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:46px;width:auto;display:block">
+    </a>
+    <sc-if value="{{ desktopNav }}" hint-placeholder-val="{{ true }}">
+      <nav style="display:flex;align-items:center;gap:34px;font-size:15px;font-weight:500">
+        <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+        <a href="spa.html" aria-current="page" style="color:#4E321B;font-weight:600;border-bottom:2px solid #9CAF88;padding-bottom:2px">ŠAPA Spa</a>
+        <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+        <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+        <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+      </nav>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:12px 20px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </sc-if>
+    <sc-if value="{{ mobileNav }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Meni" style="width:48px;height:48px;border:1px solid #D8C3A5;border-radius:8px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer">
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+        <span style="display:block;width:20px;height:2px;background:#4E321B;border-radius:2px"></span>
+      </button>
+    </sc-if>
+  </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <nav style="border-top:1px solid #E9DCC8;padding:8px 24px 20px;display:flex;flex-direction:column;font-size:18px;font-weight:500">
+      <a href="index.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Početna</a>
+      <a href="spa.html" aria-current="page" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#4E321B;font-weight:600">ŠAPA Spa</a>
+      <a href="boutique.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">ŠAPA Boutique</a>
+      <a href="prodavnica.html" onClick="{{ closeMenu }}" style="padding:14px 0;border-bottom:1px solid #E9DCC8;color:#2F241B">Prodavnica</a>
+      <a href="kontakt.html" onClick="{{ closeMenu }}" style="padding:14px 0;color:#2F241B">Kontakt</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main>
+
+<section id="spa" data-screen-label="01 Usluge i cenovnik" style="padding:clamp(56px,7vw,104px) 24px clamp(64px,8vw,112px);background:#4E321B;color:#FFF8F2">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ topCols }};gap:56px clamp(40px,6vw,88px);align-items:center">
+    <div style="display:flex;flex-direction:column;align-items:flex-start">
+      <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;text-wrap:balance;font-size:clamp(44px,6vw,80px);color:#FFF8F2">Usluge i <span style="color:#D8C3A5">cenovnik</span></h1>
+      <p style="max-width:44ch;font-size:19px;line-height:1.6;color:#F7EFDF;margin-top:24px;text-wrap:pretty">Kupamo, četkamo, šišamo i ručno trimujemo pse svih veličina. Svaki tretman prilagođavamo rasi, dlaci i karakteru vašeg psa, a vi ga za to vreme možete sačekati uz kafu.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+        <a href="{{ bookingHref }}" data-booking-link="true" style="background:#FFF8F2;color:#4E321B;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF;color:#2F241B">ZAKAŽI TERMIN</a>
+        <a href="#cenovnik" style="border:1px solid #D8C3A5;color:#FFF8F2;padding:17px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#5C3E25;color:#FFF8F2">POGLEDAJ CENE</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:clamp(36px,4vw,48px);padding-top:24px;border-top:1px solid #7A5C40;width:100%">
+        <p style="color:#F7EFDF"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#FFF8F2">4</span> tretmana</p>
+        <p style="color:#F7EFDF"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#FFF8F2">od 1.500</span> RSD</p>
+        <p style="color:#F7EFDF">psi <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#FFF8F2">svih veličina</span></p>
+      </div>
+    </div>
+    <div style="position:relative;padding-top:{{ stackPad }}">
+      <div style="aspect-ratio:4/4.6;width:{{ mainW }};margin-left:auto;border-radius:24px;overflow:hidden;background:#5C3E25"><img src="assets/foto/spa-hero-grooming-sto.jpg" alt="Beli pas na grooming stolu" style="width:100%;height:100%;object-fit:cover;object-position:15% 60%;display:block"></div>
+      <sc-if value="{{ sidePhotos }}" hint-placeholder-val="{{ true }}">
+        <div style="position:absolute;left:0;top:0;width:40%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:6px solid #4E321B;background:#5C3E25"><img src="assets/foto/spa-hero-pas.jpg" alt="Pas sedi u kutku salona posle tretmana" style="width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block"></div>
+      </sc-if>
+    </div>
+  </div>
+</section>
+
+<section id="pristup" data-screen-label="02 Pristup" style="padding:clamp(80px,11vw,136px) 24px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:flex;flex-direction:column;align-items:flex-start;gap:20px;max-width:720px">
+      <div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:16ch;text-wrap:balance">Svaki pas dolazi sa svojom dlakom</h2>
+      </div>
+      <p style="max-width:44ch;color:#5A4A3B">Pudla i šnaucer ne idu na isti tretman. Pre početka pogledamo psa i dlaku, pa tek onda kažemo šta mu treba i koliko će koštati.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ threeCols }};gap:0 32px;margin-top:56px">
+      <div style="padding:28px 0;border-top:1px solid #D8C3A5;display:flex;flex-direction:column;gap:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><ellipse cx="12" cy="15.5" rx="4" ry="3.5"></ellipse><circle cx="6" cy="10" r="1.8"></circle><circle cx="9.5" cy="6.5" r="1.8"></circle><circle cx="14.5" cy="6.5" r="1.8"></circle><circle cx="18" cy="10" r="1.8"></circle></svg>
+        <h3 style="font-size:19px;font-weight:600">Rasa</h3>
+        <p style="color:#5A4A3B">Neke rase se šišaju, neke se ručno trimuju, a nekima je dovoljno dobro kupanje i četkanje.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid #D8C3A5;display:flex;flex-direction:column;gap:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M4 6c3 0 3 4 6 4s3-4 6-4 3 4 4 4"></path><path d="M4 12c3 0 3 4 6 4s3-4 6-4 3 4 4 4"></path><path d="M4 18c3 0 3 3 6 3"></path></svg>
+        <h3 style="font-size:19px;font-weight:600">Tip dlake</h3>
+        <p style="color:#5A4A3B">Kratka, duga, kovrdžava ili oštra dlaka traže drugačiji alat i drugačiji redosled rada.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid #D8C3A5;display:flex;flex-direction:column;gap:12px">
+        <svg width="28" height="28" viewBox="0 0 24 24" style="fill:none;stroke:#4E321B;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"><path d="M5 20V9l7-5 7 5v11"></path><path d="M9 20v-6h6v6"></path></svg>
+        <h3 style="font-size:19px;font-weight:600">Stanje dlake</h3>
+        <p style="color:#5A4A3B">Redovno održavana dlaka ide brže. Ućebana traži više vremena, pa to dogovaramo sa vama unapred.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cenovnik" data-screen-label="03 Cenovnik" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Cenovnik</h2>
+    <p style="max-width:52ch;color:#5A4A3B;margin-top:16px">Cenu pišemo kao raspon, jer zavisi od veličine psa i stanja dlake. Kliknite na tretman da vidite šta sve uključuje.</p>
+    <div style="margin-top:56px;background:#FFF8F2;border:1px solid #D8C3A5;border-radius:22px;padding:clamp(8px,1.6vw,12px) clamp(24px,3.5vw,40px)">
+      <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="4">
+        <a href="#{{ t.id }}" style="display:grid;grid-template-columns:{{ rowCols }};gap:6px 32px;align-items:center;padding:20px 0;border-bottom:1px solid #E2D3BD;color:#2F241B" style-hover="color:#4E321B">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:21px;line-height:1.2">{{ t.name }}</span>
+          <span style="color:#5A4A3B;font-size:16px;grid-column:{{ subCol }};order:{{ subOrder }}">{{ t.sub }}</span>
+          <span style="display:flex;align-items:center;gap:14px;justify-self:end;white-space:nowrap"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:19px;color:#4E321B">{{ t.range }}</span><span aria-hidden="true" style="color:#9CAF88;font-size:18px">↓</span></span>
+        </a>
+      </sc-for>
+    <a href="#dodatne" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;color:#2F241B" style-hover="color:#4E321B"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:19px">Dodatne usluge</span><span style="display:flex;align-items:center;gap:14px;white-space:nowrap"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;color:#4E321B">od 400 RSD</span><span aria-hidden="true" style="color:#9CAF88;font-size:18px">↓</span></span></a>
+    </div>
+    <p style="font-size:14px;color:#6B5A49;margin-top:14px">Cene su okvirne. Tačnu potvrđujemo kad vidimo psa. Hand Stripping za XL i XXL je na upit.</p>
+
+    <div style="display:grid;grid-template-columns:{{ cardCols }};gap:28px;margin-top:56px">
+      <sc-for list="{{ treatments }}" as="t" hint-placeholder-count="4">
+        <article id="{{ t.id }}" style="background:#FFF8F2;border:1px solid #D8C3A5;border-radius:22px;padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;gap:24px;scroll-margin-top:96px">
+          <sc-if value="{{ t.img }}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#EFE5D5"><img src="{{ t.img }}" alt="{{ t.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ t.pos }};display:block"></div></sc-if><sc-if value="{{ t.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:16/9;border-radius:16px;background:repeating-linear-gradient(135deg,#EFE5D5 0 14px,#E9DECC 14px 28px);display:flex;align-items:flex-end;padding:14px"><span style="background:#FFF8F2;color:#4E321B;font:500 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;padding:7px 10px;border-radius:6px">{{ t.photo }}</span></div></sc-if>
+          <div>
+            <p style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#9CAF88">{{ t.num }}</p>
+            <h3 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(26px,2.8vw,32px);line-height:1.1;margin-top:6px">{{ t.name }}</h3>
+            <p style="color:#5A4A3B;margin-top:6px">{{ t.sub }}</p>
+          </div>
+          <div style="padding:16px 0;border-top:1px solid #E9DCC8;border-bottom:1px solid #E9DCC8">
+            <p style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(26px,3vw,32px);line-height:1.1;color:#4E321B">{{ t.range }}</p>
+            <sc-if value="{{ t.priceNote }}" hint-placeholder-val="{{ false }}"><p style="font-size:14px;color:#6B5A49;margin-top:6px">{{ t.priceNote }}</p></sc-if>
+          </div>
+          <div>
+            <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Šta je uključeno</p>
+            <ul style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+              <sc-for list="{{ t.incl }}" as="i" hint-placeholder-count="3">
+                <li style="display:flex;gap:12px">
+                  <svg width="18" height="18" viewBox="0 0 24 24" style="flex:none;margin-top:4px;fill:none;stroke:#4E321B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 12l4 4 10-10"></path></svg>
+                  <span>{{ i }}</span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+          <p style="margin-top:auto;padding-top:16px;border-top:1px solid #E9DCC8;font-size:15px;color:#5A4A3B">{{ t.fit }}</p>
+          <a href="index.html?usluga={{ t.usluga }}#rezervacija" style="align-self:flex-start;font-weight:600;border-bottom:1px solid #4E321B;padding-bottom:2px">Zakaži →</a>
+        </article>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;margin-top:32px;padding:24px 28px;border:1px solid #D8C3A5;border-radius:22px;background:#FFF8F2">
+      <p style="max-width:52ch;font-weight:500">Tačna cena zavisi od veličine, rase i stanja dlake psa. Za preciznu ponudu pišite nam.</p>
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#4E321B;color:#FFF8F2;padding:16px 26px;border-radius:8px;font-weight:600;font-size:14px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">ZAKAŽI TERMIN</a>
+    </div>
+  </div>
+</section>
+
+<section id="dodatne" data-screen-label="04 Dodatne usluge" style="padding:clamp(80px,11vw,136px) 24px;scroll-margin-top:80px">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:40px clamp(40px,6vw,80px)">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Dodatne usluge od 400 RSD</h2>
+      <p style="max-width:40ch;margin-top:20px;color:#5A4A3B">Za pse kojima treba samo jedna stvar, ili nešto više od tretmana. Preciznu cenu dogovaramo sa vama kada procenimo koliko posla ima.</p>
+      <a href="index.html?usluga=dodatne#rezervacija" style="display:inline-block;margin-top:24px;font-weight:600;border-bottom:1px solid #4E321B;padding-bottom:2px">Zakaži →</a>
+    </div>
+    <ul style="border-top:1px solid #D8C3A5">
+      <sc-for list="{{ extras }}" as="e" hint-placeholder-count="6">
+        <li style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid #D8C3A5">
+          <span style="font-size:18px;font-weight:500">{{ e }}</span>
+          <span style="width:8px;height:8px;border-radius:50%;background:#9CAF88;flex:none"></span>
+        </li>
+      </sc-for>
+    </ul>
+  </div>
+</section>
+
+<section id="vazno" data-screen-label="05 Važne informacije" style="padding:clamp(80px,11vw,136px) 24px;background:#C7D2B6">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;text-wrap:balance">Kako određujemo cenu i tretman</h2>
+    <p style="max-width:52ch;color:#2F241B;margin-top:16px">Ne volimo iznenađenja na kasi, ni vi ni mi. Zato cenu uvek dogovaramo pre nego što počnemo.</p>
+    <div style="display:grid;grid-template-columns:{{ twoCols }};gap:0 40px;margin-top:56px">
+      <sc-for list="{{ notes }}" as="n" hint-placeholder-count="6">
+        <div style="display:flex;gap:20px;padding:22px 0;border-top:1px solid #9CAF88">
+          <span style="font-size:13px;font-weight:600;letter-spacing:.14em;color:#4E321B;padding-top:3px;flex:none">{{ n.num }}</span>
+          <p style="color:#2F241B">{{ n.text }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="dolazak" data-screen-label="06 Dolazak" style="padding:clamp(80px,11vw,136px) 24px">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Od poruke do čistog psa</h2>
+    <p style="max-width:52ch;color:#5A4A3B;margin-top:16px">Prvi put dolazite kod nas? Ovako izgleda jedan dolazak, od zakazivanja do trenutka kad pas ide kući.</p>
+    <ol style="display:grid;grid-template-columns:{{ stepCols }};gap:32px 28px;margin:48px 0 0;padding:0;list-style:none">
+      <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+        <li style="display:flex;flex-direction:column;gap:14px;padding-top:24px;border-top:1px solid #4E321B">
+          <span style="width:44px;height:44px;border-radius:50%;border:1px solid #4E321B;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:18px;color:#4E321B">{{ s.num }}</span>
+          <h3 style="font-size:19px;font-weight:600;line-height:1.3">{{ s.title }}</h3>
+          <p style="color:#5A4A3B">{{ s.text }}</p>
+        </li>
+      </sc-for>
+    </ol>
+    <div style="margin-top:48px;aspect-ratio:16/6;min-height:240px;border-radius:24px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/spa-kutak-kafa.jpg" alt="Vlasnica psa pije kafu u salonu dok čeka" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block"></div>
+  </div>
+</section>
+
+<section id="pitanja" data-screen-label="07 Česta pitanja" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:40px clamp(40px,6vw,80px)">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Šta nas vlasnici pitaju</h2>
+    </div>
+    <div style="border-top:1px solid #D8C3A5">
+      <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="6">
+        <div style="border-bottom:1px solid #D8C3A5">
+          <button onClick="{{ f.toggle }}" aria-expanded="{{ f.open }}" style="width:100%;text-align:left;background:transparent;border:0;cursor:pointer;padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;color:#2F241B;font-size:18px;font-weight:600;min-height:56px">
+            <span>{{ f.q }}</span>
+            <span style="flex:none;width:32px;height:32px;border-radius:50%;border:1px solid #4E321B;display:flex;align-items:center;justify-content:center;color:#4E321B;font-size:20px;line-height:1">{{ f.sign }}</span>
+          </button>
+          <sc-if value="{{ f.open }}" hint-placeholder-val="{{ false }}">
+            <p data-faq="true" style="padding:0 52px 26px 0;color:#5A4A3B;max-width:62ch">{{ f.a }}</p>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="zakazivanje" data-screen-label="08 Zakazivanje" style="padding:clamp(80px,11vw,136px) 24px;background:#4E321B;color:#FFF8F2">
+  <div style="max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px">
+    <div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.025em;max-width:14ch;text-wrap:balance;color:#FFF8F2">Našli ste tretman? Ostalo dogovaramo zajedno.</h2>
+      <p style="max-width:50ch;margin-top:24px;font-size:19px;color:#F7EFDF">Pošaljite nam zahtev preko forme za rezervaciju. Javljamo vam se da potvrdimo termin i okvirnu cenu.</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">
+      <a href="{{ bookingHref }}" data-booking-link="true" style="background:#FFF8F2;color:#4E321B;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF;color:#2F241B">ZAKAŽI TERMIN</a>
+      <p style="font-size:15px;color:#D8C3A5">Ili nas pozovite: <a href="tel:+381653943643" style="color:#FFF8F2;border-bottom:1px solid #7A5C40" style-hover="color:#FFF8F2;border-color:#FFF8F2">065 394 3643</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer style="background:#F7EFDF;padding:clamp(72px,9vw,112px) 24px 40px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:{{ footerCols }};gap:48px 40px">
+      <div style="display:flex;flex-direction:column;gap:20px;align-items:flex-start">
+        <img src="assets/sapa-logo.png" alt="ŠAPA" style="height:84px;width:auto;display:block">
+        <p style="font-size:15px;color:#5A4A3B;max-width:28ch">Grooming salon i boutique za pse i ljude koji ih vole.</p>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Stranice</p>
+        <nav style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px;font-weight:500">
+          <a href="index.html" style="color:#2F241B" style-hover="color:#4E321B">Početna</a>
+          <a href="spa.html" style="color:#4E321B;font-weight:600">ŠAPA Spa</a>
+          <a href="boutique.html" style="color:#2F241B" style-hover="color:#4E321B">ŠAPA Boutique</a>
+          <a href="prodavnica.html" style="color:#2F241B" style-hover="color:#4E321B">Prodavnica</a>
+          <a href="kontakt.html" style="color:#2F241B" style-hover="color:#4E321B">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Kontakt</p>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:18px;font-size:15px">
+          <a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a>
+          <a href="tel:+381653943643" style="color:#2F241B" style-hover="color:#4E321B">065 394 3643</a>
+          <a href="mailto:sapa.pets.rs@gmail.com" style="color:#2F241B" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a>
+          <a href="{{ mapHref }}" target="_blank" rel="noopener" style="color:#2F241B" style-hover="color:#4E321B">Venac vojvode Živojina Mišića 35</a>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
+      <span>© 2026 ŠAPA. Sva prava zadržana.</span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span style="padding:4px 10px;border:1px solid #4E321B;border-radius:6px;color:#4E321B;font-weight:600;font-size:13px">SR</span>
+        <span style="padding:4px 10px;border:1px solid #D8C3A5;border-radius:6px;color:#8A7660;font-size:13px;white-space:nowrap">EN uskoro</span>
+      </div>
+    </div>
+  </div>
+  <sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}"><div style="height:76px"></div></sc-if>
+</footer>
+
+<sc-if value="{{ stickyCta }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:60;background:#FFF8F2;border-top:1px solid #E9DCC8;padding:12px 16px">
+    <a href="{{ bookingHref }}" data-booking-link="true" style="display:flex;justify-content:center;align-items:center;min-height:52px;background:#4E321B;color:#FFF8F2;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap">ZAKAŽI TERMIN</a>
+  </div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;bookingUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Rezervacija&quot;},&quot;instagramUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Kontakt&quot;},&quot;stickyMobileCta&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Mobilni&quot;}}">
+class Component extends DCLogic {
+  state = { w: typeof window !== 'undefined' ? window.innerWidth : 1200, menu: false, faq: 0 };
+
+  treatments = [
+    { id: 'higijenski', usluga: 'higijenski', num: '01', name: 'Higijenski tretman', sub: 'Kupanje, nega i osveženje.', min: 1800, max: 6000, range: '1.800 - 6.000 RSD', photo: 'FOTOGRAFIJA: KUPANJE I SUŠENJE', img: 'assets/foto/spa-higijenski.jpg',
+      incl: ['Kupanje profesionalnim šamponom i regeneratorom', 'Sušenje i četkanje dlake', 'Uklanjanje mrtve poddlake kod rasa kojima je potrebno', 'Čišćenje ušiju', 'Sečenje noktiju', 'Sanitarno šišanje: šape, intimna regija i područje oko očiju', 'Završni parfem ili sprej'],
+      fit: 'Za redovnu higijensku negu i održavanje dlake.' },
+    { id: 'full-groom', usluga: 'fullgroom', num: '02', name: 'Full Groom', sub: 'Kompletna nega, šišanje i oblikovanje frizure.', min: 2800, max: 9000, range: '2.800 - 9.000 RSD', photo: 'FOTOGRAFIJA: ŠIŠANJE MAŠINICOM', img: 'assets/foto/spa-full-groom.jpg',
+      incl: ['Sve iz higijenskog tretmana', 'Kompletno šišanje mašinicom i/ili makazama', 'Oblikovanje frizure prema rasi i vašoj želji'],
+      fit: 'Za rase i tipove dlake kojima šišanje odgovara.' },
+    { id: 'puppy', usluga: 'puppy', num: '03', name: 'Puppy First Spa', sub: 'Prvo spa iskustvo za najmlađe šapice.', min: 1500, max: 2500, range: '1.500 - 2.500 RSD', photo: 'FOTOGRAFIJA: ŠTENE NA PRVOM TRETMANU', img: 'assets/foto/spa-puppy.jpg',
+      incl: ['Postepeno upoznavanje sa grooming opremom', 'Četkanje i osnovna higijenska nega', 'Kupanje i sušenje, kada je štene spremno za to'],
+      fit: 'Za štence do šest meseci. Tempo prilagođavamo uzrastu, temperamentu i tome koliko štene može da podnese. Kompletno šišanje nije uključeno.' },
+    { id: 'hand-stripping', usluga: 'stripping', num: '04', name: 'Hand Stripping', sub: 'Profesionalno ručno trimovanje oštrodlakih rasa.', min: 3500, max: 7000, ext: 9000, range: '3.500 - 7.000 RSD', priceNote: 'Za veličine XS-L. Za XL i XXL cena je na upit.', photo: 'FOTOGRAFIJA: RUČNO TRIMOVANJE', img: 'assets/foto/spa-hand-stripping.jpg', pos: 'center 30%',
+      incl: ['Ručno uklanjanje zrele dlake', 'Očuvanje prirodne teksture i izgleda krzna', 'Odgovarajuća kompletna nega'],
+      fit: 'Za oštrodlake rase, kod kojih dlaka posle trimovanja ostaje čvrsta i zadržava svoj izgled.' }
+  ];
+
+  extras = ['Sečenje noktiju', 'Čišćenje ušiju', 'Sređivanje šapa', 'Sanitarno šišanje', 'Dodatno raščešljavanje ućebane dlake', 'Uklanjanje ućebane dlake'];
+
+  notes = [
+    'Veličinu psa određujemo prema rasi, građi, tipu dlake i vremenu koje tretman traži. Težina nije jedino merilo.',
+    'Cene iz cenovnika važe za pse sa redovno održavanom dlakom.',
+    'Uobičajeno četkanje i uklanjanje poddlake već su uračunati u higijenski tretman.',
+    'Dodatno raščešljavanje i uklanjanje jako ućebane dlake naplaćujemo posebno, i uvek se prvo dogovorimo sa vama.',
+    'Konačnu cenu potvrđujemo pre početka tretmana, kada pogledamo dlaku i procenimo koliko posla ima.',
+    'Psa šišamo samo kada to odgovara njegovom tipu dlake i kada je to dobro za njega.'
+  ];
+
+  steps = [
+    { title: 'Pošaljete zahtev za termin', text: 'Preko forme za rezervaciju napišete ko je vaš pas i koji tretman vas zanima.' },
+    { title: 'Dogovorimo tretman i termin', text: 'Javimo vam se, predložimo tretman koji odgovara psu i zajedno izaberemo dan.' },
+    { title: 'Dovedete psa', text: 'Dok traje tretman, možete da ostanete, popijete kafu i razgledate Boutique.' },
+    { title: 'Preuzimate negovanog ljubimca', text: 'Vaš pas ide kući čist, sređen i lepo miriše.' }
+  ];
+
+  faqs = [
+    { q: 'Kako da znam koji tretman odgovara mom psu?', a: 'Za štene mlađe od šest meseci tu je Puppy First Spa. Za redovno kupanje i sređivanje dovoljan je Higijenski tretman. Ako dlaku treba šišati i oblikovati, to je Full Groom, a za oštrodlake rase Hand Stripping. Ako niste sigurni, napišite nam rasu i kako dlaka izgleda, pa ćemo predložiti.' },
+    { q: 'Od čega zavisi cena tretmana?', a: 'Od veličine psa, rase, tipa i stanja dlake. Konačnu cenu potvrđujemo pre početka, kada pogledamo psa.' },
+    { q: 'Da li Puppy First Spa uključuje kompletno šišanje?', a: 'Ne uključuje. To je nežan uvodni tretman: upoznavanje sa opremom, četkanje, osnovna higijenska nega i kupanje kada je štene spremno.' },
+    { q: 'Da li svaki pas može na Full Groom?', a: 'Full Groom radimo kod rasa i tipova dlake kojima šišanje odgovara. Oštrodlakim rasama nudimo Hand Stripping, a nekim psima je dovoljan Higijenski tretman.' },
+    { q: 'Da li mogu da ostanem u salonu dok čekam psa?', a: 'Možete. Dok je pas na tretmanu, sednete, popijete kafu i razgledate Boutique.' },
+    { q: 'Da li se dodatno raščešljavanje naplaćuje?', a: 'Uobičajeno četkanje je uračunato u cenu. Dodatno raščešljavanje i uklanjanje jako ućebane dlake naplaćujemo posebno, uz dogovor sa vama pre početka.' }
+  ];
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this.onResize);
+    this.onResize();
+  }
+  componentWillUnmount() { window.removeEventListener('resize', this.onResize); }
+
+  renderVals() {
+    // REZERVACIJA: dugmad vode na formu na početnoj (index.html#rezervacija), ili na bookingUrl iz Tweaks.
+    const w = this.state.w;
+    const mobile = w < 768;
+    const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
+    const pct = v => ((v - 1000) / 8000 * 100).toFixed(2) + '%';
+    return {
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      igHref: ig,
+      mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
+      desktopNav: !mobile,
+      mobileNav: mobile,
+      menuOpen: mobile && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      closeMenu: () => this.setState({ menu: false }),
+      stickyCta: mobile && (this.props.stickyMobileCta ?? true),
+      heroCols: 'minmax(0,1fr)',
+      heroPhotoCols: w < 768 ? 'minmax(0,1fr)' : 'minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)',
+      heroMainRatio: w < 768 ? '4/5' : '4/4.6',
+      sidePhotos: !mobile,
+      threeCols: mobile ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      twoCols: mobile ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      cardCols: w < 900 ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      splitCols: w < 900 ? 'minmax(0,1fr)' : 'minmax(0,0.8fr) minmax(0,1.2fr)',
+      stepCols: w < 560 ? 'minmax(0,1fr)' : w < 960 ? 'repeat(2,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
+      barCols: w < 640 ? 'minmax(0,1fr) auto' : 'minmax(150px,200px) minmax(0,1fr) 150px',
+      topCols: w < 960 ? 'minmax(0,1fr)' : 'minmax(0,1.1fr) minmax(0,0.9fr)',
+      mainW: mobile ? '100%' : '82%',
+      stackPad: mobile ? '0' : '56px',
+      rowCols: w < 720 ? 'minmax(0,1fr) auto' : 'minmax(180px,220px) minmax(0,1fr) auto',
+      subCol: w < 720 ? '1 / -1' : 'auto',
+      subOrder: w < 720 ? 3 : 0,
+      footerCols: w < 640 ? 'minmax(0,1fr)' : w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
+      treatments: this.treatments.map((t, i, all) => ({
+        ...t,
+        rowLine: i === all.length - 1 ? '0' : '1px solid #E9DCC8',
+        img: t.img || '',
+        pos: t.pos || 'center',
+        noImg: !t.img,
+        priceNote: t.priceNote || '',
+        barLeft: pct(t.min),
+        barWidth: ((t.max - t.min) / 8000 * 100).toFixed(2) + '%',
+        barExt: (((t.ext || t.max) - t.min) / 8000 * 100).toFixed(2) + '%'
+      })),
+      extras: this.extras,
+      notes: this.notes.map((text, i) => ({ text, num: '0' + (i + 1) })),
+      steps: this.steps.map((s, i) => ({ ...s, num: String(i + 1) })),
+      faqs: this.faqs.map((f, i) => ({
+        ...f,
+        open: this.state.faq === i,
+        sign: this.state.faq === i ? '−' : '+',
+        toggle: () => this.setState(s => ({ faq: s.faq === i ? -1 : i }))
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
