@@ -141,8 +141,8 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
 </section>
 
 <section id="iskustvo" data-screen-label="03 Iskustvo" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF;scroll-margin-top:80px">
-  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,80px);align-items:center">
-    <div style="aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/kutak-za-kafu.jpg" alt="Sto za kafu u salonu, psi odmaraju ispod" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:clamp(40px,6vw,80px);align-items:center">
+    <div style="aspect-ratio:1/1;border-radius:28px;overflow:hidden;background:#EFE5D5;order:{{ imgOrder }}"><img src="assets/foto/kutak-za-kafu.jpg" alt="Sto za kafu u salonu, psi odmaraju ispod" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block"></div>
     <div>
       <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance">Dok je pas na tretmanu, ne morate da odete</h2>
       <p style="max-width:52ch;margin-top:20px;color:#5A4A3B">U većini salona ostavite psa i vratite se za dva sata. Kod nas možete da sednete i sačekate ga.</p>
@@ -247,8 +247,8 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
 
 <sc-if value="{{ showTrust }}" hint-placeholder-val="{{ true }}">
 <section id="poverenje" data-screen-label="07 Poverenje" style="padding:clamp(80px,11vw,136px) 24px;scroll-margin-top:80px">
-  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px clamp(40px,6vw,88px);align-items:center">
-    <div data-reveal="true" style="aspect-ratio:4/4.4;border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/groomer.jpg" alt="Andrea, vlasnica i groomer ŠAPE, sa dva psa" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block"></div>
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:{{ splitCols }};gap:48px clamp(40px,6vw,88px);align-items:center">
+    <div data-reveal="true" style="aspect-ratio:4/4.4;border-radius:28px;overflow:hidden;background:#EFE5D5;order:{{ imgOrder }}"><img src="assets/foto/groomer.jpg" alt="Andrea, vlasnica i groomer ŠAPE, sa dva psa" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block"></div>
     <div>
       <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:16ch;text-wrap:balance">Upoznajte Andreu</h2>
       <p style="max-width:46ch;color:#5A4A3B;margin-top:20px">Andrea vodi ŠAPU i sama radi sa svakim psom, od prvog kupanja do poslednjeg poteza makazama.</p>
@@ -1078,6 +1078,8 @@ class Component extends DCLogic {
       igTarget: '_blank',
       footerCols: this.state.w < 640 ? 'minmax(0,1fr)' : this.state.w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
       heroCols: this.state.w < 900 ? 'minmax(0,1fr)' : 'minmax(0,1.05fr) minmax(0,1fr)',
+      splitCols: this.state.w < 900 ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))',
+      imgOrder: this.state.w < 900 ? 2 : 0,
       desktopNav: !mobile,
       mobileNav: mobile,
       menuOpen: mobile && this.state.menu,
@@ -1099,6 +1101,21 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+/* ŠAPA: dolazak sa druge stranice na formu (#rezervacija ili ?zakazi=1). Forma se iscrtava posle učitavanja, pa čekamo da se pojavi. */
+(function () {
+  var want = location.hash === '#rezervacija' || /[?&](zakazi|usluga)=/.test(location.search);
+  if (!want) return;
+  var tries = 0, done = 0;
+  function go() {
+    var el = document.getElementById('rezervacija');
+    if (el) { el.scrollIntoView({ block: 'start' }); done++; }
+    if (++tries < 40 && done < 4) setTimeout(go, done ? 400 : 150);
+  }
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  go();
+})();
 </script>
 </body>
 </html>

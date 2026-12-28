@@ -222,7 +222,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
 <section id="iskustvo" data-screen-label="06 Iskustvo" style="padding:clamp(80px,11vw,136px) 24px;background:#C7D2B6">
   <div style="max-width:1100px;margin:0 auto">
     <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;max-width:18ch;text-wrap:balance">Kafa, tretman i polica na par koraka</h2>
-    <div style="margin-top:48px;aspect-ratio:16/7;min-height:260px;border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/boutique-iskustvo.jpg" alt="Boutique i kutak za kafu u ŠAPI" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></div>
+    <div style="margin-top:48px;width:100%;height:clamp(260px,44vw,480px);border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/boutique-iskustvo.jpg" alt="Boutique i kutak za kafu u ŠAPI" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></div>
     <div style="display:grid;grid-template-columns:{{ threeCols }};gap:0 32px;margin-top:40px">
       <a href="spa.html" style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #2F241B;color:#2F241B" style-hover="color:#4E321B">
         <h3 style="font-size:19px;font-weight:600">ŠAPA Spa →</h3>
@@ -252,11 +252,9 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Radno vreme</span><span style="font-weight:500;color:#2F241B">Svaki dan 08:00–20:00</span></div>
       </div>
     </div>
-    <a href="{{ mapHref }}" target="_blank" rel="noopener" aria-label="Otvori lokaciju u Google mapama" style="display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1/1;border-radius:28px;border:1px solid #D8C3A5;background:#F7EFDF;padding:24px;color:#4E321B" style-hover="background:#F1E7D7">
-      <span style="font:500 11px/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;align-self:flex-start;background:#FFF8F2;padding:7px 10px;border-radius:6px">MAPA: UGRADITI GOOGLE MAPU</span>
-      <svg width="56" height="56" viewBox="0 0 24 24" style="align-self:center;fill:none;stroke:#4E321B;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
-      <span style="font-weight:600">Pogledajte kako da stignete →</span>
-    </a>
+    <div data-reveal="true" style="position:relative;width:100%;aspect-ratio:{{ mapRatio }};border-radius:28px;overflow:hidden;border:1px solid #D8C3A5;background:#EFE5D5">
+      <iframe src="{{ mapEmbed }}" title="Mapa: ŠAPA, Venac vojvode Živojina Mišića 35" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:sepia(.18) saturate(.9)"></iframe>
+    </div>
   </div>
 </section>
 
@@ -362,9 +360,11 @@ class Component extends DCLogic {
     const desk = w >= 960;
     const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
     return {
-      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html?zakazi=1#rezervacija',
       igHref: ig,
       mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
+      mapEmbed: 'https://maps.google.com/maps?q=' + encodeURIComponent('Venac vojvode Živojina Mišića 35') + '&z=16&output=embed',
+      mapRatio: (this.state && this.state.w || 1200) < 900 ? '4/3' : '1/1',
       desktopNav: !mobile,
       mobileNav: mobile,
       menuOpen: mobile && this.state.menu,

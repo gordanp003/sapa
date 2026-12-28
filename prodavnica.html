@@ -125,18 +125,18 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
       </div>
     </div>
     <p style="font-size:14px;color:#6B5A49;margin-top:20px">{{ countLabel }}</p>
-    <div style="display:grid;grid-template-columns:{{ gridCols }};gap:24px 20px;margin-top:20px">
+    <div style="display:grid;grid-template-columns:{{ gridCols }};gap:{{ gridGap }};margin-top:20px">
       <sc-for list="{{ shown }}" as="p" hint-placeholder-count="8">
         <article style="display:flex;flex-direction:column;background:#FFF8F2;border:1px solid #E2D3BD;border-radius:20px;overflow:hidden">
           <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio:1/1;overflow:hidden;background:#EFE5D5"><img src="{{ p.img }}" alt="{{ p.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block"></div></sc-if>
           <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><div style="aspect-ratio:1/1;background:{{ p.tile }};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center"><span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.01em;color:#4E321B">{{ p.brand }}</span><span style="font-size:12px;font-weight:600;letter-spacing:.08em;color:#6B5A49">{{ p.size }}</span></div></sc-if>
-          <div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px 18px;flex:1">
+          <div style="display:flex;flex-direction:column;gap:6px;padding:{{ cardPad }};flex:1;min-width:0">
             <span style="font-size:13px;color:#6B5A49">{{ p.catLabel }}</span>
-            <h3 style="font-size:16px;font-weight:600;line-height:1.35">{{ p.name }}</h3>
+            <h3 style="font-size:{{ nameSize }};font-weight:600;line-height:1.35;overflow-wrap:anywhere">{{ p.name }}</h3>
             <span style="font-size:14px;color:#6B5A49">{{ p.size }}</span>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px">
+            <div style="display:flex;flex-direction:{{ buyDir }};align-items:{{ buyAlign }};justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px">
               <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:20px;color:#4E321B;white-space:nowrap">{{ p.priceLabel }}</span>
-              <a href="{{ p.order }}" target="_blank" rel="noopener" data-order-link="true" style="background:#4E321B;color:#FFF8F2;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.05em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">PORUČI</a>
+              <a href="{{ p.order }}" target="_blank" rel="noopener" data-order-link="true" style="display:flex;justify-content:center;align-items:center;min-height:44px;background:#4E321B;color:#FFF8F2;padding:10px 16px;border-radius:8px;font-weight:600;font-size:13px;letter-spacing:.05em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">PORUČI</a>
             </div>
           </div>
         </article>
@@ -244,7 +244,7 @@ class Component extends DCLogic {
     const shown = this.products.filter(p => inCat(p) && hit(p));
     const tiles = ['#F1E7D7', '#E9EEDF', '#F3E3D3'];
     return {
-      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html?zakazi=1#rezervacija',
       igHref: ig,
       mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
       desktopNav: !mobile,
@@ -255,6 +255,11 @@ class Component extends DCLogic {
       stickyCta: mobile && (this.props.stickyMobileCta ?? true),
       footerCols: w < 640 ? 'minmax(0,1fr)' : w < 960 ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1.4fr) repeat(3,minmax(0,1fr))',
       stepCols: w < 768 ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))',
+      gridGap: w < 560 ? '16px 12px' : '24px 20px',
+      cardPad: w < 560 ? '12px 12px 14px' : '16px 18px 18px',
+      nameSize: w < 560 ? '15px' : '16px',
+      buyDir: w < 1100 ? 'column' : 'row',
+      buyAlign: w < 1100 ? 'stretch' : 'center',
       gridCols: w < 560 ? 'repeat(2,minmax(0,1fr))' : w < 900 ? 'repeat(3,minmax(0,1fr))' : 'repeat(4,minmax(0,1fr))',
       searchW: w < 900 ? '100%' : '320px',
       barTop: '66px',

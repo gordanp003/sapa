@@ -247,7 +247,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
         </li>
       </sc-for>
     </ol>
-    <div style="margin-top:48px;aspect-ratio:16/6;min-height:240px;border-radius:24px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/spa-kutak-kafa.jpg" alt="Vlasnica psa pije kafu u salonu dok čeka" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block"></div>
+    <div style="margin-top:48px;width:100%;height:clamp(240px,38vw,420px);border-radius:24px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/spa-kutak-kafa.jpg" alt="Vlasnica psa pije kafu u salonu dok čeka" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block"></div>
   </div>
 </section>
 
@@ -395,7 +395,7 @@ class Component extends DCLogic {
     const ig = (this.props.instagramUrl ?? '').trim() || 'https://www.instagram.com/sapa.spa.rs/';
     const pct = v => ((v - 1000) / 8000 * 100).toFixed(2) + '%';
     return {
-      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html#rezervacija',
+      bookingHref: (this.props.bookingUrl ?? '').trim() || 'index.html?zakazi=1#rezervacija',
       igHref: ig,
       mapHref: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Venac vojvode Živojina Mišića 35'),
       desktopNav: !mobile,
