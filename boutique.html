@@ -16,6 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* sticky meni: omotač mora da raste sa sadržajem */
+#dc-root,#dc-root>.sc-host{height:auto!important;min-height:100%}
 body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 h1,h2,h3,p,ul{margin:0}
@@ -101,7 +103,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
     <div style="aspect-ratio:{{ bannerRatio }};border-radius:28px;overflow:hidden;background:#EFE5D5"><img src="assets/foto/boutique-enterijer-siroka.jpg" alt="Police ŠAPA Boutique-a sa hranom i opremom, i sto za kafu" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block"></div>
     <div style="position:{{ bPos }};left:{{ bInset }};bottom:{{ bInset }};max-width:{{ bMax }};margin:{{ bMargin }};background:#FFF8F2;border-radius:22px;padding:clamp(28px,3.5vw,44px);box-shadow:0 24px 60px -36px rgba(47,36,27,.45)">
       <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;color:#2F241B;text-wrap:balance;font-size:clamp(40px,5vw,64px);letter-spacing:-.03em">ŠAPA <span style="color:#4E321B;font-weight:700">Boutique</span></h1>
-      <p style="max-width:42ch;font-size:18px;line-height:1.6;color:#4A3B2D;margin-top:20px;text-wrap:pretty">Mali kutak u salonu sa stvarima koje volimo da vidimo na psima i oko njih. Povoci, ogrlice, igračke, činije, mašne i proizvodi za negu, sve na dohvat ruke dok čekate svog ljubimca.</p>
+      <p style="max-width:42ch;font-size:18px;line-height:1.6;color:#4A3B2D;margin-top:20px;text-wrap:pretty">Mali kutak u salonu sa stvarima koje volimo da vidimo na psima i oko njih. Povoci, ogrlice, igračke, činije i proizvodi za negu, sve na dohvat ruke dok čekate svog ljubimca.</p>
       <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px">
         <a href="#dolazak" style="background:#4E321B;color:#FFF8F2;padding:18px 30px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#2F241B;color:#FFF8F2">POSETI ŠAPA BOUTIQUE</a>
         <a href="prodavnica.html" style="border:1px solid #4E321B;color:#4E321B;padding:17px 28px;border-radius:8px;font-weight:600;font-size:15px;letter-spacing:.06em;white-space:nowrap" style-hover="background:#F7EFDF">CENE I PORUČIVANJE</a>
@@ -141,10 +143,10 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
 
 <section id="kategorije" data-screen-label="03 Kategorije" style="padding:clamp(80px,11vw,136px) 24px;background:#F7EFDF">
   <div style="max-width:1100px;margin:0 auto">
-    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Pet kategorija</h2>
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em">Četiri kategorije</h2>
     <p style="max-width:52ch;color:#5A4A3B;margin-top:16px">Sve je izloženo u salonu. Ogrlicu probate na psu, igračku stisnete, činiju odmerite u ruci, pa tek onda odlučite.</p>
     <div style="display:grid;grid-template-columns:{{ catCols }};gap:32px 28px;margin-top:56px">
-      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="5">
+      <sc-for list="{{ categories }}" as="c" hint-placeholder-count="4">
         <article style="grid-column:{{ c.span }};display:flex;flex-direction:column;gap:16px">
           <div style="aspect-ratio:{{ c.ratio }};border-radius:22px;overflow:hidden;background:#EFE5D5"><img src="{{ c.img }}" alt="{{ c.name }}" loading="lazy" style="width:100%;height:100%;object-fit:cover;object-position:{{ c.pos }};display:block"></div>
           <div style="display:flex;gap:16px;align-items:baseline;padding-top:4px">
@@ -233,7 +235,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
         <p>Sednete, popijete kafu, pa onda polako pogledate police.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;padding:24px 0;border-top:1px solid #2F241B">
-        <h3 style="font-size:19px;font-weight:600">Svaki dan 08:00–20:00</h3>
+        <h3 style="font-size:19px;font-weight:600">Svaki dan 17:00–20:00</h3>
         <p>Svratite kad vam odgovara, sa psom ili bez njega.</p>
       </div>
     </div>
@@ -249,7 +251,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Telefon</span><a href="tel:+381653943643" style="font-weight:500;color:#2F241B" style-hover="color:#4E321B">065 394 3643</a></div>
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Email</span><a href="mailto:sapa.pets.rs@gmail.com" style="font-weight:500;color:#2F241B;word-break:break-all" style-hover="color:#4E321B">sapa.pets.rs@gmail.com</a></div>
         <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Instagram</span><a href="{{ igHref }}" target="_blank" rel="noopener" data-instagram-link="true" style="font-weight:500;color:#2F241B" style-hover="color:#4E321B">@sapa.spa.rs</a></div>
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Radno vreme</span><span style="font-weight:500;color:#2F241B">Svaki dan 08:00–20:00</span></div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:16px 0;border-bottom:1px solid #D8C3A5"><span style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#6B5A49">Radno vreme</span><span style="font-weight:500;color:#2F241B">Svaki dan 17:00–20:00</span></div>
       </div>
     </div>
     <div data-reveal="true" style="position:relative;width:100%;aspect-ratio:{{ mapRatio }};border-radius:28px;overflow:hidden;border:1px solid #D8C3A5;background:#EFE5D5">
@@ -301,7 +303,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
       </div>
       <div>
         <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
-        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 17:00–20:00</p>
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
@@ -329,7 +331,6 @@ class Component extends DCLogic {
     { name: 'Povoci i ogrlice', text: 'Za svakodnevne šetnje, od jutarnjeg kruga oko zgrade do dužeg vikend izlaska. Ogrlicu je najlakše izabrati kada je vidite na svom psu.', photo: 'FOTOGRAFIJA: POVOCI I OGRLICE', img: 'assets/foto/kat-povoci-ogrlice.jpg', pos: 'center 40%' },
     { name: 'Igračke', text: 'Za grickanje, bacanje, vuču i duga popodneva kod kuće.', photo: 'FOTOGRAFIJA: IGRAČKE', img: 'assets/foto/kat-igracke.jpg', pos: 'center 45%' },
     { name: 'Činije', text: 'Za hranu i vodu. Stoje u kuhinji svaki dan, pa volimo da budu i praktične i lepe.', photo: 'FOTOGRAFIJA: ČINIJE', img: 'assets/foto/kat-cinije.jpg', pos: 'center 40%' },
-    { name: 'Mašne i aksesoari', text: 'Mali detalji za pse koji vole da izgledaju sređeno, posebno posle tretmana.', photo: 'FOTOGRAFIJA: MAŠNE I AKSESOARI', img: 'assets/foto/kat-masne.jpg', pos: 'center' },
     { name: 'Proizvodi za negu', text: 'Za održavanje dlake i higijene kod kuće, između dva dolaska u ŠAPA Spa.', photo: 'FOTOGRAFIJA: PROIZVODI ZA NEGU', img: 'assets/foto/kat-nega.jpg', pos: 'center 40%' }
   ];
 
@@ -386,8 +387,8 @@ class Component extends DCLogic {
       categories: this.categories.map((c, i) => ({
         ...c,
         num: '0' + (i + 1),
-        span: desk ? (i < 2 ? 'span 3' : 'span 2') : (!mobile && i === 4 ? 'span 2' : 'auto'),
-        ratio: desk ? (i < 2 ? '4/3' : '4/4.4') : (!mobile && i === 4 ? '16/7' : '4/3.4')
+        span: desk ? 'span 3' : 'auto',
+        ratio: desk ? '4/3' : '4/3.4'
       }))
     };
   }

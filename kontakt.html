@@ -16,6 +16,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+/* sticky meni: omotač mora da raste sa sadržajem */
+#dc-root,#dc-root>.sc-host{height:auto!important;min-height:100%}
 body{margin:0;background:#FFF8F2;color:#2F241B;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 h1,h2,h3,p,ul{margin:0}
@@ -99,7 +101,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
 <section id="kontakt" data-screen-label="01 Kontakt" style="padding:clamp(48px,6vw,88px) 24px clamp(80px,10vw,128px)">
   <div style="max-width:1100px;margin:0 auto">
     <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;line-height:1.02;letter-spacing:-.028em;color:#2F241B;text-wrap:balance;font-size:clamp(44px,6vw,80px)">Kontakt</h1>
-    <p style="max-width:48ch;font-size:19px;line-height:1.6;color:#4A3B2D;margin-top:20px">Pozovite nas, pišite nam na Instagramu ili samo svratite. Salon radi svaki dan od 8 do 20 časova, a kafa vas čeka čim uđete.</p>
+    <p style="max-width:48ch;font-size:19px;line-height:1.6;color:#4A3B2D;margin-top:20px">Pozovite nas, pišite nam na Instagramu ili samo svratite. Salon radi svaki dan od 17 do 20 časova, a kafa vas čeka čim uđete.</p>
     <div style="display:grid;grid-template-columns:{{ splitCols }};gap:48px clamp(40px,6vw,80px);align-items:start;margin-top:clamp(40px,5vw,64px)">
       <div>
         <div style="border-top:1px solid #D8C3A5">
@@ -121,7 +123,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
           </div>
           <div style="display:grid;grid-template-columns:{{ rowCols }};gap:4px 24px;align-items:baseline;padding:22px 0;border-bottom:1px solid #D8C3A5">
             <span style="font-size:15px;color:#6B5A49">Radno vreme</span>
-            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25">Svaki dan 08:00–20:00</span>
+            <span style="font-family:'Bricolage Grotesque',sans-serif;font-weight:600;font-size:clamp(20px,2vw,24px);line-height:1.25">Svaki dan 17:00–20:00</span>
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
@@ -193,7 +195,7 @@ main > section:first-child div:has(> img){animation:sapaFade 1.2s .25s ease both
       </div>
       <div>
         <p style="font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#6B5A49">Radno vreme</p>
-        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 08:00–20:00</p>
+        <p style="margin-top:18px;font-size:15px;color:#2F241B">Svaki dan 17:00–20:00</p>
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:clamp(48px,6vw,72px);padding-top:22px;border-top:1px solid #D8C3A5;font-size:14px;color:#6B5A49">
